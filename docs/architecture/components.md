@@ -1,7 +1,19 @@
 # Components
 
-*Not built yet.* When the React app is created (R-001), document here:
+## File layout
 
-- The component tree, from the root component down: which components are parents and which are children.
-- What each component is responsible for, and which spec requirements it covers.
-- Where content (text, links, case study summaries) lives and how components get it.
+```
+index.html          ← page shell; loads src/main.tsx
+src/
+  main.tsx          ← entry point: mounts <App /> into #root
+  App.tsx           ← root component
+public/             ← copied into the build unchanged (gist images, later the resume PDF)
+```
+
+## Component tree
+
+```
+App                 ← placeholder heading and one line of text (foundation only)
+```
+
+The sections from the spec (intro, case studies, skills, experience, earlier work, contact, resume) become child components of `App` as they're built.

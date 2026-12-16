@@ -1,11 +1,47 @@
 # Deployment
 
-**Current state:** nothing is deployed yet, and GitHub Pages isn't turned on for this repo.
+## Build tooling (R-001)
 
-*Not built yet.* When R-002 to R-004 are done, document here:
+- **Vite** builds the React and TypeScript app into `dist/`.
+- **Node 24** is used locally and in the deploy workflow.
+- Commands:
+  - `npm install` once, to install dependencies.
+  - `npm run dev` runs the site locally at http://localhost:5173 and reloads on every change.
+  - `npm run build` type-checks with TypeScript, then builds into `dist/`.
+  - `npm run preview` serves the built `dist/` folder locally.
 
-- The build tool and the commands to run the site locally and build it.
-- How a merge to `main` builds and deploys the site (R-002), including the GitHub Pages settings.
-- How the site's base path works: it's served from `/new-portfolio/` while previewing and from `/` after the switch (R-004), and what has to change at the switch.
-- How the gist images are kept at their addresses (R-003).
-- The steps for the switch to https://nicsonmartinez.github.io (R-004).
+## Deploying (R-002)
+
+`.github/workflows/deploy.yml` runs on every push to `main` (and can be run by hand from the Actions tab):
+
+1. Installs dependencies with `npm ci`.
+2. Works out the **base path** from the repo name (see below) and builds.
+3. Uploads `dist/` and deploys it with GitHub Pages.
+
+GitHub Pages must be set to **Source: GitHub Actions** (Settings → Pages).
+
+## Base path
+
+GitHub serves a repo's site from a sub-path unless the repo is named `<owner>.github.io`:
+
+| Repo name | Site address | Base path |
+|---|---|---|
+| `new-portfolio` (while previewing) | https://nicsonmartinez.github.io/new-portfolio/ | `/new-portfolio/` |
+| `NicsonMartinez.github.io` (after the switch) | https://nicsonmartinez.github.io/ | `/` |
+
+The workflow sets the `BASE_PATH` environment variable from the repo name, and `vite.config.ts` reads it (default `/`, which is what local development uses). Links to files in `public/` should go through `import.meta.env.BASE_URL` so they work under both paths.
+
+## Gist images (R-003)
+
+`public/images/management-portal/` and `public/images/travelscrape/` are copied unchanged from the 2019 site's repo. Vite copies `public/` into the build as-is, so after the switch they're served at the same addresses the gists already use, such as `https://nicsonmartinez.github.io/images/travelscrape/step-01.png`. Don't rename or move these files.
+
+## The switch to nicsonmartinez.github.io (R-004)
+
+*Not done yet.* Planned steps:
+
+1. Confirm the new site is complete and R-003 is done.
+2. Rename the 2019 repo from `NicsonMartinez.github.io` to `portfolio-2019`. The main address goes offline at this point, so do steps 2 and 3 back to back.
+3. Rename this repo from `new-portfolio` to `NicsonMartinez.github.io`.
+4. Run the deploy workflow (push to `main` or run it by hand). It detects the new name and builds with base path `/`.
+5. Check the main address and a gist image, then make `portfolio-2019` private or archive it.
+6. Update the local clone's remote: `git remote set-url origin https://github.com/NicsonMartinez/NicsonMartinez.github.io.git`.
