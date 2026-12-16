@@ -1,9 +1,19 @@
-// Foundation placeholder (R-001). The real sections (R-010 onward) replace this.
+import Header from './components/Header';
+import Intro from './components/Intro';
+import { useTheme } from './theme';
+
 export default function App() {
+  const { theme, toggleTheme } = useTheme();
+
   return (
-    <main>
-      <h1>Nicson Martinez</h1>
-      <p>Software Engineer. The new portfolio is being built.</p>
-    </main>
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Header theme={theme} onToggleTheme={toggleTheme} />
+      <main id="main">
+        <Intro />
+      </main>
+    </>
   );
 }

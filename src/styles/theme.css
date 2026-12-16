@@ -1,0 +1,35 @@
+/*
+ * Color tokens (R-030, R-031). Navy blue, brown and beige.
+ * Light: beige background, navy text, brown accent.
+ * Dark: navy background, beige text, tan accent.
+ * Every text/background pair meets WCAG AA contrast (R-021); see docs/architecture/styling.md.
+ */
+:root {
+  color-scheme: light;
+  --bg: #f5eee1;          /* beige */
+  --surface: #fbf7f0;     /* lighter beige, for cards */
+  --text: #14233c;        /* navy */
+  --muted: #4f5b6e;       /* slate navy, for secondary text */
+  --accent: #7a4a26;      /* brown */
+  --accent-text: #fbf7f0; /* text on accent backgrounds */
+  --border: #e2d6c2;
+  --focus: #7a4a26;
+
+  --font-heading: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --content-width: 46rem;
+  --radius: 10px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f1a2c;          /* deep navy */
+  --surface: #16243b;
+  --text: #f1e8da;        /* beige */
+  --muted: #b9b0a2;
+  --accent: #d9a877;      /* tan brown */
+  --accent-text: #0f1a2c;
+  --border: #2a3a55;
+  --focus: #d9a877;
+}

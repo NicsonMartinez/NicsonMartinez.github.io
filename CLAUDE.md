@@ -14,7 +14,11 @@ This repo uses **spec-driven development**. `SPEC.md` is the source of truth for
 
 ## In the same change as the code, always
 1. **Check off** each requirement you completed in `SPEC.md`. If only part is done, leave it unchecked and split what's left into its own requirement.
-2. **Record decisions.** If you (or a human) made a choice the requirements don't spell out, add or update an entry under "Decisions" with the reason, using the next free `D-` number. Building a requirement exactly as written doesn't need an entry. If a change reverses a decision, update or remove it.
+2. **Record decisions in the right place.**
+   - **Product decisions** (what the site is or shows, and that someone might reasonably reverse without knowing why) go under "Decisions" in `SPEC.md`, with the reason and the next free `D-` number. These should be rare.
+   - **Technical choices** (tools, libraries, colors, fonts, code structure) go in `docs/architecture/`, as a short "why" next to what they explain. Not in the spec.
+   - Building a requirement exactly as written needs no decision.
+   - Remove a decision once it's reversed or no longer relevant; git keeps the history.
 3. **Update `docs/architecture/`** so it matches the code: components, styling, deployment, and anything new worth explaining.
 4. **Mention the requirement and decision IDs** in the commit message and pull request description. Git history is the record of what changed and when; the spec doesn't repeat it.
 
