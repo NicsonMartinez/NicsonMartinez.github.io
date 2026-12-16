@@ -44,8 +44,8 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
 - [ ] **R-019** **Resume download:** the resume page offers `Nicson_Martinez_Resume_12_2_26.pdf` as a download.
 
 ### Design
-- [ ] **R-030** A fresh design (nothing carried over from the 2019 site) built on a navy blue, brown and beige palette.
-- [ ] **R-031** Supports light and dark mode. It follows the visitor's system setting by default, and a button lets them switch.
+- [x] **R-030** A fresh design (nothing carried over from the 2019 site) built on a navy blue, brown and beige palette.
+- [x] **R-031** Supports light and dark mode. It follows the visitor's system setting by default, and a button lets them switch.
 
 ### Quality
 - [ ] **R-020** Works well on phones, tablets and desktops.
@@ -63,7 +63,7 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
 
 ## Decisions
 
-*Choices the requirements don't spell out on their own, and why they were made. Keep each one short. If a decision is reversed, update or remove it; git keeps the history.*
+*Product decisions only: choices about what the site is or shows that someone might reasonably reverse without knowing why. Technical choices belong in `docs/architecture/`. Keep each one short. Remove a decision once it's reversed or no longer relevant; git keeps the history.*
 
 - **D-001 · Rebuild in React and TypeScript instead of updating the 2019 site** (R-001)
   Why: the 2019 site reflects bootcamp-era work, and building the new one in React and TypeScript demonstrates skills listed on the resume.
@@ -87,5 +87,5 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
   Why: it was a bootcamp exercise and doesn't reflect current work. The Prosper IT Consulting projects stay as earlier work because they were real team projects.
 - **D-011 · Show a placeholder for the spec-driven development case study** (R-011)
   Why: this rebuild is the example for that write-up, so it can't be finished until the site is. A "coming soon" card signals it's on the way.
-- **D-012 · Vite as the build tool, with the base path set by the repo name** (R-001, R-002, R-004)
-  Why: Vite is the standard lightweight setup for a React and TypeScript site that needs no server. The deploy picks the site's base path from the repo name, so renaming this repo to `NicsonMartinez.github.io` at the switch needs no code change.
+- **D-016 · The intro's resume link waits for the resume page** (R-010, R-018)
+  Why: R-010 asks for the link to go to the resume page, which doesn't exist yet. R-010 stays unchecked until R-018 adds the link. Remove this decision once R-018 is built.

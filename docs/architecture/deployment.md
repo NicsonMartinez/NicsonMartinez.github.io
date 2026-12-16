@@ -2,7 +2,7 @@
 
 ## Build tooling (R-001)
 
-- **Vite** builds the React and TypeScript app into `dist/`.
+- **Vite** builds the React and TypeScript app into `dist/`. Why: it's the standard lightweight setup for a React and TypeScript site that doesn't need a server, and it's fast both while developing and when building.
 - **Node 24** is used locally and in the deploy workflow.
 - Commands:
   - `npm install` once, to install dependencies.
@@ -29,7 +29,7 @@ GitHub serves a repo's site from a sub-path unless the repo is named `<owner>.gi
 | `new-portfolio` (while previewing) | https://nicsonmartinez.github.io/new-portfolio/ | `/new-portfolio/` |
 | `NicsonMartinez.github.io` (after the switch) | https://nicsonmartinez.github.io/ | `/` |
 
-The workflow sets the `BASE_PATH` environment variable from the repo name, and `vite.config.ts` reads it (default `/`, which is what local development uses). Links to files in `public/` should go through `import.meta.env.BASE_URL` so they work under both paths.
+The workflow sets the `BASE_PATH` environment variable from the repo name, and `vite.config.ts` reads it. Why: renaming this repo to `NicsonMartinez.github.io` at the switch (R-004) then needs no code change. When `BASE_PATH` isn't set, as in local development, the base path is `/`. Links to files in `public/` should go through `import.meta.env.BASE_URL` so they work under both paths.
 
 ## Gist images (R-003)
 
