@@ -1,0 +1,128 @@
+/* Two classes so this wins over .container's padding shorthand. */
+.case-study.container {
+  padding-top: 2.5rem;
+  padding-bottom: 5rem;
+}
+
+.case-study__back {
+  display: inline-block;
+  margin-bottom: 2rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.case-study__back:hover {
+  text-decoration: underline;
+}
+
+.case-study__eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.case-study__title {
+  font-size: clamp(2rem, 5.5vw, 2.9rem);
+  font-weight: 600;
+}
+
+/* --- The write-up (rendered from Markdown) --- */
+
+.case-study__body {
+  margin-top: 1rem;
+}
+
+/* The first paragraph is the italic tech line under the title. */
+.case-study__body > p:first-child {
+  margin-top: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.case-study__body h2 {
+  margin: 2.75rem 0 1rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.case-study__body h3 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.case-study__body p,
+.case-study__body ul,
+.case-study__body ol {
+  margin: 1rem 0;
+}
+
+.case-study__body li + li {
+  margin-top: 0.5rem;
+}
+
+/* Horizontal rules separate the phases. */
+.case-study__body hr {
+  margin: 3rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+/* Blockquotes are used as diagram captions. */
+.case-study__body blockquote {
+  margin: 0.75rem 0 1.5rem;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.case-study__body blockquote p {
+  margin: 0;
+}
+
+/* The NOTE paragraph: shown as a callout. */
+.case-study__body > p:nth-child(2) {
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--surface);
+  font-size: 0.95rem;
+}
+
+/* --- Diagrams --- */
+
+/* Diagrams can be wider than the text column (up to 72rem), centered on it. */
+.diagram {
+  position: relative;
+  left: 50%;
+  width: min(72rem, calc(100vw - 2.5rem));
+  transform: translateX(-50%);
+  margin: 1.75rem 0 0;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow-x: auto; /* wide diagrams scroll sideways on small screens */
+}
+
+.diagram__svg svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.diagram__loading {
+  padding: 2rem 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.diagram--fallback {
+  font-size: 0.85rem;
+  white-space: pre;
+}

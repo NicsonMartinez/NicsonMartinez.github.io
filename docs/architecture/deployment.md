@@ -31,14 +31,18 @@ GitHub serves a repo's site from a sub-path unless the repo is named `<owner>.gi
 
 The workflow sets the `BASE_PATH` environment variable from the repo name, and `vite.config.ts` reads it. Why: renaming this repo to `NicsonMartinez.github.io` at the switch (R-004) then needs no code change. When `BASE_PATH` isn't set, as in local development, the base path is `/`. Links to files in `public/` should go through `import.meta.env.BASE_URL` so they work under both paths.
 
+## Card diagrams
+
+The `cardDiagramImages` plugin in `vite.config.ts` draws each Featured work card's diagram (listed in `src/content/card-diagrams.ts`) with Mermaid during the build, in light and dark versions, and hands them to the app as the module `virtual:card-diagrams` (typed in `src/virtual-modules.d.ts`). Why: the home page shows plain SVG images and never downloads Mermaid, which is large. It runs in `npm run dev` too; restart the dev server after changing `vite.config.ts`.
+
 ## Page addresses
 
 GitHub Pages only serves files that exist, so opening `/new-portfolio/resume/` directly (or refreshing it) would normally give a 404. The `pageFiles` plugin in `vite.config.ts` fixes this after each build:
 
-- It copies `dist/index.html` to `dist/<route>/index.html` for every path in `pageRoutes` (currently `resume`), so each page address has a real file. The app loads and the router shows the right page.
+- It copies `dist/index.html` to `dist/<route>/index.html` for every path in `pageRoutes` (`resume`, plus `case-studies/<slug>` for each slug in `src/content/case-study-slugs.ts`), so each page address has a real file. The app loads and the router shows the right page.
 - It also copies `index.html` to `dist/404.html`, so any other address still loads the app (which shows the home page).
 
-Keep `pageRoutes` in sync with the routes in `src/App.tsx`.
+Keep `pageRoutes` in sync with the routes in `src/App.tsx`. Case study pages are added automatically from the slug list, so a new case study needs no change here.
 
 ## Gist images (R-003)
 

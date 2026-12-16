@@ -59,6 +59,14 @@ Re-check contrast whenever a color changes.
 - Content sits in `.container`: at most `46rem` wide, centered, with `1.25rem` side padding.
 - Headings scale with the screen using `clamp()`. The intro's spacing shrinks below 480px.
 - Buttons and the theme toggle are at least 44px tall for easy tapping.
+- Case study diagrams can be wider than the text column (up to `72rem`), centered on it. They never shrink below 75% of their natural size, so labels stay readable; on narrow screens they scroll sideways inside their box.
+
+## Diagrams
+
+Diagrams are drawn by Mermaid using the `base` theme, with colors set in `src/diagram-theme.ts`. Those colors copy the tokens in `theme.css` because Mermaid needs actual color values, not CSS variables, so **update both places when a color changes**.
+
+- **Case study pages** draw their diagrams in the browser and redraw them when the theme switches.
+- **Featured work cards** use diagrams drawn at build time in both a light and a dark version; CSS shows the one matching `data-theme`. Each card’s diagram area is a fixed height, and the diagram scales to fit it.
 
 ## Accessibility (R-021)
 
