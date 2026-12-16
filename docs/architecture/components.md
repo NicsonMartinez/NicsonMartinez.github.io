@@ -8,16 +8,25 @@ src/
   main.tsx                  ← entry point: loads global styles and mounts <App /> into #root
   App.tsx                   ← root component: router, page layout, routes
   theme.ts                  ← useTheme hook: light/dark state, system setting, saved choice
+  diagram-theme.ts          ← Mermaid colors for both themes (shared with vite.config.ts)
+  virtual-modules.d.ts      ← types for the build-time card diagrams
   content/
     profile.ts              ← name, title, summary and links, from the resume
     resume.ts               ← full resume content (summary, skills, roles, education, PDF name)
+    caseStudies.ts          ← case study titles, tags, card summaries and order
+    card-diagrams.ts        ← which diagram each Featured work card shows
+    case-study-slugs.ts     ← case study page addresses (also read by vite.config.ts)
+    case-studies/*.md       ← the full case study write-ups, from the gists
   pages/
     HomePage.tsx            ← home page (address: /)
     ResumePage.tsx / .css   ← resume page (address: /resume)
+    CaseStudyPage.tsx / .css ← a case study (address: /case-studies/<slug>)
   components/
     Header.tsx / .css       ← top bar
     ThemeToggle.tsx / .css  ← light/dark switch button
     Intro.tsx / .css        ← intro section
+    CaseStudies.tsx / .css  ← the Featured work section: a card per case study, with diagrams
+    MermaidDiagram.tsx      ← draws a diagram from Mermaid text
   styles/
     theme.css               ← color and font tokens for both themes
     global.css              ← base styles, focus styles, layout container
@@ -31,13 +40,19 @@ Pages use **React Router** (`react-router`). Why: it's the standard routing libr
 
 | Address | Page | Requirements |
 |---|---|---|
-| `/` | `HomePage` | R-010 (more home sections to come) |
-| `/resume` | `ResumePage` | R-018, R-019 |
+| `/` | `HomePage` | R-010, R-011 (more home sections to come) |
+| `/resume` | `CaseStudies` | R-011, R-011a, R-011b | Reads `content/caseStudies.ts`. The whole card is clickable (the title link is stretched over it). Each card's diagram comes from `virtual:card-diagrams` (drawn at build time, see `deployment.md`); it's hidden from screen readers because the card text already says what it shows. |
+| `CaseStudyPage` | R-016 | Renders the write-up with `react-markdown` (plus `remark-gfm`). Code blocks marked `mermaid` become `MermaidDiagram`s; links to other sites open in a new tab. |
+| `MermaidDiagram` | R-016 | Loads Mermaid only when needed, draws the diagram in the site’s colors, and redraws on theme change. If drawing fails it shows the diagram text instead. |
+| `ResumePage` | R-018, R-019 |
+| `/case-studies/<slug>` | `CaseStudyPage` | R-016 (an unknown slug shows the home page) |
 | anything else | `HomePage` | |
 
 - The router's `basename` is `import.meta.env.BASE_URL`, so addresses work under `/new-portfolio/` now and `/` after the switch.
 - Each page sets the browser tab title when it opens.
 - `ScrollToTop` in `App.tsx` scrolls to the top whenever the page changes.
+- `CaseStudyPage` is loaded only when a case study is opened (`React.lazy`), so the home page doesn’t download the Markdown and diagram code.
+- A link to `/#featured-work` scrolls to that section (`ScrollToTop` handles the `#`).
 - **Adding a page:** add a `<Route>` in `App.tsx` *and* its path to `pageRoutes` in `vite.config.ts` (see `deployment.md` for why).
 
 ## Component tree
@@ -50,7 +65,11 @@ App                         ← calls useTheme(); sets up the router
 │   └── ThemeToggle         ← the light/dark button (R-031)
 └── <main>
     ├── HomePage            ← at /
-    │   └── Intro           ← title, name, summary, and Resume, LinkedIn and GitHub buttons (R-010)
+    │   ├── Intro           ← title, name, summary, and Resume, LinkedIn and GitHub buttons (R-010)
+    │   └── CaseStudies     ← Featured work: a card per case study (newest first), then the
+    │                         "coming soon" card (R-011, R-011a, R-011b, D-011, D-019)
+    ├── CaseStudyPage       ← at /case-studies/<slug>: back link, "Featured work" label, title, then the write-up (R-016)
+    │   └── MermaidDiagram  ← one per diagram in the write-up
     └── ResumePage          ← at /resume: header with contact links and the PDF download,
                               then summary, core skills, experience and education
 ```
@@ -70,3 +89,21 @@ App                         ← calls useTheme(); sets up the router
 Text that appears on the site lives in `src/content/`, not inside components, so it can be updated without touching layout code. Content comes from the resume or the case study gists only; don't add facts that aren't in them.
 
 - `resume.ts` mirrors the resume gist, minus the "Targeting…" sentence (D-017). When the resume changes, update the gist, `resume.ts` and `public/Nicson_Martinez_Resume.pdf` together. Keep the PDF's published name without a date (D-018).
+
+### Case studies
+
+- Each write-up in `content/case-studies/` is the gist text word for word, with two layout changes: the title moved into `caseStudies.ts` (the page shows it as the heading), and the note moved below the tech line.
+- The card summaries (problem, what I did, result) in `caseStudies.ts` restate the write-up; they don’t add facts.
+- Since the site is the source of truth (D-007), edit the Markdown here first, then copy changes to the gist.
+- The section is called **Featured work** on the site; in code and addresses the items are still case studies (`/case-studies/<slug>`).
+- Each card has a `tag` saying where the work comes from (R-011c, D-021), shown as a filled pill above the title. "Coming soon" is a separate outlined pill.
+- Cards go newest first (D-019): the order of the `caseStudies` array is the order on the page. The coming-soon card stays last until it's published.
+- **Adding a case study:** add its slug to `case-study-slugs.ts`, its Markdown file to `case-studies/`, an entry in `caseStudies.ts` (in date order), and its card diagram in `card-diagrams.ts` (usually a `fromFile` + `block` reference to one of its own diagrams).
+
+## Libraries
+
+| Library | Why |
+|---|---|
+| `react-router` | Real page addresses that can be shared and bookmarked. |
+| `react-markdown` + `remark-gfm` | Keeps the case studies as Markdown, the same format as the gists, so they stay easy to edit and compare. Renders safely without raw HTML. |
+| `mermaid` | The diagrams were written in Mermaid for the gists; drawing them from the same text keeps one source and lets them follow the site’s light and dark colors. |

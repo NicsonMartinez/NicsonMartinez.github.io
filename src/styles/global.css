@@ -74,3 +74,10 @@ a {
     transition: none !important;
   }
 }
+
+/* Heading for each home page section. */
+.section-heading {
+  margin-bottom: 1.5rem;
+  font-size: 1.9rem;
+  font-weight: 600;
+}
