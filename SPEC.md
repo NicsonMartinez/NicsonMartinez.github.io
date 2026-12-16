@@ -40,8 +40,8 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
   - https://gist.github.com/NicsonMartinez/fa028bbef6a99758504cb06feabf4e9f
   - https://gist.github.com/NicsonMartinez/b8c2c07d736ed92ef718901fb91f02c8
 - [ ] **R-017** Once the case study pages are live, each gist starts with a line pointing readers to the page on the site.
-- [ ] **R-018** **Resume page:** the full resume as a page on the site, matching the content of `Nicson_Martinez_Resume_12_2_26.pdf`. The intro's resume link (R-010) goes here.
-- [ ] **R-019** **Resume download:** the resume page offers `Nicson_Martinez_Resume_12_2_26.pdf` as a download.
+- [ ] **R-018** **Resume page:** the full resume as a page on the site. The content comes from the resume gist (https://gist.github.com/NicsonMartinez/a76dc6f4da6b8e482bfa1ad5abed717b), which matches `Nicson_Martinez_Resume_12_2_26.pdf`, except the summary leaves out the sentence "Targeting Senior Software Engineer and Forward Deployed Engineer roles." The intro's resume link (R-010) goes here.
+- [ ] **R-019** **Resume download:** the resume page offers `Nicson_Martinez_Resume_12_2_26.pdf` as a download, published under the name `Nicson_Martinez_Resume.pdf`.
 
 ### Design
 - [x] **R-030** A fresh design (nothing carried over from the 2019 site) built on a navy blue, brown and beige palette.
@@ -89,3 +89,7 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
   Why: this rebuild is the example for that write-up, so it can't be finished until the site is. A "coming soon" card signals it's on the way.
 - **D-016 · The intro's resume link waits for the resume page** (R-010, R-018)
   Why: R-010 asks for the link to go to the resume page, which doesn't exist yet. R-010 stays unchecked until R-018 adds the link. Remove this decision once R-018 is built.
+- **D-017 · The resume page leaves out the "Targeting…" sentence** (R-018)
+  Why: naming the roles you're targeting suits a resume sent to a specific employer, but reads differently on a public page. The PDF keeps it.
+- **D-018 · The resume PDF is published without a date in its name** (R-019)
+  Why: the download link stays the same when the resume is updated, and visitors don't see a date that can make it look old.
