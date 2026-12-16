@@ -22,7 +22,7 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
 
 ### Foundation
 - [x] **R-001** The site is built with React and TypeScript.
-- [ ] **R-002** Every merge to `main` deploys the site automatically to GitHub Pages. While it's being built, it's previewable at https://nicsonmartinez.github.io/new-portfolio/.
+- [x] **R-002** Every merge to `main` deploys the site automatically to GitHub Pages. While it's being built, it's previewable at https://nicsonmartinez.github.io/new-portfolio/.
 - [x] **R-003** Images used by the gists are served at their current addresses: `/images/management-portal/` and `/images/travelscrape/` (copied from the 2019 site's repo).
 - [ ] **R-004** When the site is ready, it takes over https://nicsonmartinez.github.io and the 2019 site goes offline. R-003 must be done first.
 
