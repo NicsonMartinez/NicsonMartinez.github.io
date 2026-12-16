@@ -28,13 +28,24 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
 
 ### Content
 - [ ] **R-010** **Intro:** name, "Software Engineer", a one- or two-sentence summary (from the resume), and links to LinkedIn, GitHub and the resume.
-- [ ] **R-011** **Case studies:** the two case studies below, each with a short summary (problem, what I did, headline result) and a way to read the full write-up.
-  - *Decoupling a Call-Diagnostics Tool from a Partner Team's Service:* https://gist.github.com/NicsonMartinez/fa028bbef6a99758504cb06feabf4e9f (headline: partner-caused breaking issues went from about 10 a year to zero)
-  - *Taking a 2-Billion-Row Data Platform to Sovereign Clouds:* https://gist.github.com/NicsonMartinez/b8c2c07d736ed92ef718901fb91f02c8 (headline: new cloud setup went from about 1–1.5 months to about a week)
+- [ ] **R-011** **Case studies:** the two case studies below, each with a short summary (problem, what I did, headline result) linking to its own page on the site (R-016), plus a placeholder for a third.
+  - *Decoupling a Call-Diagnostics Tool from a Partner Team's Service* (headline: partner-caused breaking issues went from about 10 a year to zero)
+  - *Taking a 2-Billion-Row Data Platform to Sovereign Clouds* (headline: new cloud setup went from about 1–1.5 months to about a week)
+  - *Placeholder:* a write-up on spec-driven development, using this site's rebuild as the example. Marked as coming soon, with no page yet.
 - [ ] **R-012** **Skills:** the "Core Skills" line from the resume, shown as a compact list (no cards, no "last updated" dates).
 - [ ] **R-013** **Experience:** the four roles from the resume (Microsoft Teams Data Platform, Microsoft LEAP, IntegraTouch, Prosper IT Consulting) with dates, and education.
-- [ ] **R-014** **Earlier work:** the Prosper IT Consulting projects (Management Portal, TravelScrape), linking to their gists, presented as earlier work below the case studies.
-- [ ] **R-015** **Contact:** LinkedIn and GitHub links.
+- [ ] **R-014** **Earlier work:** the Prosper IT Consulting projects (Management Portal, TravelScrape), linking to their gists, presented as earlier work below the case studies. The Pizza Order Drill isn't included.
+- [ ] **R-015** **Contact:** email address, LinkedIn and GitHub.
+- [ ] **R-016** **Case study pages:** each case study has its own page with the full write-up and its diagrams, in the site's design. The content starts from the current gists, word for word:
+  - https://gist.github.com/NicsonMartinez/fa028bbef6a99758504cb06feabf4e9f
+  - https://gist.github.com/NicsonMartinez/b8c2c07d736ed92ef718901fb91f02c8
+- [ ] **R-017** Once the case study pages are live, each gist starts with a line pointing readers to the page on the site.
+- [ ] **R-018** **Resume page:** the full resume as a page on the site, matching the content of `Nicson_Martinez_Resume_12_2_26.pdf`. The intro's resume link (R-010) goes here.
+- [ ] **R-019** **Resume download:** the resume page offers `Nicson_Martinez_Resume_12_2_26.pdf` as a download.
+
+### Design
+- [ ] **R-030** A fresh design (nothing carried over from the 2019 site) built on a navy blue, brown and beige palette.
+- [ ] **R-031** Supports light and dark mode, following the visitor's system setting.
 
 ### Quality
 - [ ] **R-020** Works well on phones, tablets and desktops.
@@ -46,13 +57,7 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
 
 *Answer these by editing this section. AI moves the answers into requirements and decisions, then removes the question.*
 
-1. **Case studies:** should the full case studies live on the site as their own pages, or should the site link to the gists?
-2. **Design:** keep the 2019 site's dark, blue-highlight look, or start fresh? Any sites you like the look of?
-3. **Light and dark mode:** support both, or one only?
-4. **Email:** show your email address on the site, or only LinkedIn and GitHub?
-5. **Resume:** show it as a page on the site, offer the PDF to download, or both?
-6. **Pizza Order Drill:** keep it under Earlier work, or drop it?
-7. **Third case study:** add a placeholder for the spec-driven development write-up (this rebuild), or add it once it's written?
+1. **Light/dark toggle:** besides following the visitor's system setting (R-031), should there be a button to switch between light and dark mode?
 
 ---
 
@@ -72,3 +77,13 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
   Why: the Management Portal and TravelScrape gists load their screenshots from https://nicsonmartinez.github.io/images/. When this site takes over that address, it has to serve the same files at the same paths, or the gists lose their images.
 - **D-006 · Take the 2019 site offline after the switch** (R-004)
   Why: it no longer represents current work. Its repo is kept (renamed and made private or archived), so nothing is lost.
+- **D-007 · Case studies live on the site; the site is the source of truth** (R-011, R-016, R-017)
+  Why: readers stay on the site instead of leaving for GitHub, the case studies match the site's design and work better on phones, and hosting the main content makes the portfolio feel complete. Keeping full copies in two places would let them drift apart, so the site holds the real version and the gists point to it.
+- **D-008 · A fresh design in navy blue, brown and beige** (R-030)
+  Why: the new site marks a clean break from the 2019 one. The palette is Nicson's choice.
+- **D-009 · Resume as both a page and a PDF** (R-018, R-019)
+  Why: a page is quick to read on any device, and a PDF is what recruiters need to save or attach.
+- **D-010 · Drop the Pizza Order Drill** (R-014)
+  Why: it was a bootcamp exercise and doesn't reflect current work. The Prosper IT Consulting projects stay as earlier work because they were real team projects.
+- **D-011 · Show a placeholder for the spec-driven development case study** (R-011)
+  Why: this rebuild is the example for that write-up, so it can't be finished until the site is. A "coming soon" card signals it's on the way.
