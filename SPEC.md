@@ -21,9 +21,9 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
 ## Requirements
 
 ### Foundation
-- [ ] **R-001** The site is built with React and TypeScript.
+- [x] **R-001** The site is built with React and TypeScript.
 - [ ] **R-002** Every merge to `main` deploys the site automatically to GitHub Pages. While it's being built, it's previewable at https://nicsonmartinez.github.io/new-portfolio/.
-- [ ] **R-003** Images used by the gists are served at their current addresses: `/images/management-portal/` and `/images/travelscrape/` (copied from the 2019 site's repo).
+- [x] **R-003** Images used by the gists are served at their current addresses: `/images/management-portal/` and `/images/travelscrape/` (copied from the 2019 site's repo).
 - [ ] **R-004** When the site is ready, it takes over https://nicsonmartinez.github.io and the 2019 site goes offline. R-003 must be done first.
 
 ### Content
@@ -45,7 +45,7 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
 
 ### Design
 - [ ] **R-030** A fresh design (nothing carried over from the 2019 site) built on a navy blue, brown and beige palette.
-- [ ] **R-031** Supports light and dark mode, following the visitor's system setting.
+- [ ] **R-031** Supports light and dark mode. It follows the visitor's system setting by default, and a button lets them switch.
 
 ### Quality
 - [ ] **R-020** Works well on phones, tablets and desktops.
@@ -57,7 +57,7 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
 
 *Answer these by editing this section. AI moves the answers into requirements and decisions, then removes the question.*
 
-1. **Light/dark toggle:** besides following the visitor's system setting (R-031), should there be a button to switch between light and dark mode?
+*None right now.*
 
 ---
 
@@ -87,3 +87,5 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
   Why: it was a bootcamp exercise and doesn't reflect current work. The Prosper IT Consulting projects stay as earlier work because they were real team projects.
 - **D-011 · Show a placeholder for the spec-driven development case study** (R-011)
   Why: this rebuild is the example for that write-up, so it can't be finished until the site is. A "coming soon" card signals it's on the way.
+- **D-012 · Vite as the build tool, with the base path set by the repo name** (R-001, R-002, R-004)
+  Why: Vite is the standard lightweight setup for a React and TypeScript site that needs no server. The deploy picks the site's base path from the repo name, so renaming this repo to `NicsonMartinez.github.io` at the switch needs no code change.
