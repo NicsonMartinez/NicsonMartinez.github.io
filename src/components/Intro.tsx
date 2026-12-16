@@ -1,8 +1,8 @@
+import { Link } from 'react-router';
 import { profile } from '../content/profile';
 import './Intro.css';
 
 // The intro section (R-010): name, title, summary and links.
-// The resume link is added with the resume page (R-018).
 export default function Intro() {
   return (
     <section className="intro" aria-labelledby="intro-name">
@@ -14,7 +14,12 @@ export default function Intro() {
         <p className="intro__summary">{profile.summary}</p>
         <ul className="intro__links">
           <li>
-            <a className="button button--primary" href={profile.links.linkedIn} target="_blank" rel="noreferrer">
+            <Link className="button button--primary" to="/resume">
+              Resume
+            </Link>
+          </li>
+          <li>
+            <a className="button button--secondary" href={profile.links.linkedIn} target="_blank" rel="noreferrer">
               LinkedIn
             </a>
           </li>

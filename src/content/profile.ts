@@ -1,11 +1,12 @@
-// Site content that more than one component uses. Text comes from the resume
+// Site content that more than one component uses. Facts come from the resume
 // (Nicson_Martinez_Resume_12_2_26.pdf); don't add facts that aren't there.
+// The intro summary is written for the site and set word for word in SPEC.md (R-010).
 
 export const profile = {
   name: 'Nicson Martinez',
   title: 'Software Engineer',
   summary:
-    'Software engineer with 6+ years at Microsoft building production software, cloud infrastructure, and data platforms for Microsoft Teams.',
+    'Software engineer with 7+ years of experience, 6+ of them at Microsoft building production software, cloud infrastructure and data platforms for Microsoft Teams. Lately, I design spec-driven agentic workflows that make AI coding agents reliable teammates.',
   links: {
     linkedIn: 'https://www.linkedin.com/in/nicsonm/',
     gitHub: 'https://github.com/NicsonMartinez',

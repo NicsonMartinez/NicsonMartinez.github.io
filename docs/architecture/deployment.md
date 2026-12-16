@@ -31,6 +31,15 @@ GitHub serves a repo's site from a sub-path unless the repo is named `<owner>.gi
 
 The workflow sets the `BASE_PATH` environment variable from the repo name, and `vite.config.ts` reads it. Why: renaming this repo to `NicsonMartinez.github.io` at the switch (R-004) then needs no code change. When `BASE_PATH` isn't set, as in local development, the base path is `/`. Links to files in `public/` should go through `import.meta.env.BASE_URL` so they work under both paths.
 
+## Page addresses
+
+GitHub Pages only serves files that exist, so opening `/new-portfolio/resume/` directly (or refreshing it) would normally give a 404. The `pageFiles` plugin in `vite.config.ts` fixes this after each build:
+
+- It copies `dist/index.html` to `dist/<route>/index.html` for every path in `pageRoutes` (currently `resume`), so each page address has a real file. The app loads and the router shows the right page.
+- It also copies `index.html` to `dist/404.html`, so any other address still loads the app (which shows the home page).
+
+Keep `pageRoutes` in sync with the routes in `src/App.tsx`.
+
 ## Gist images (R-003)
 
 `public/images/management-portal/` and `public/images/travelscrape/` are copied unchanged from the 2019 site's repo. Vite copies `public/` into the build as-is, so after the switch they're served at the same addresses the gists already use, such as `https://nicsonmartinez.github.io/images/travelscrape/step-01.png`. Don't rename or move these files.

@@ -8,4 +8,4 @@ How the site is built. `SPEC.md` (in the repo root) says **what** the site does;
 | [styling.md](styling.md) | Theme, layout and design decisions |
 | [deployment.md](deployment.md) | Build tooling and GitHub Pages deployment |
 
-**Current state:** a React and TypeScript app built with Vite, deployed to GitHub Pages by a GitHub Actions workflow. The design system is in place (colors, fonts, light and dark mode with a toggle), along with the header and the intro section. The other content sections come next.
+**Current state:** a React and TypeScript app built with Vite, deployed to GitHub Pages by a GitHub Actions workflow. The design system is in place (colors, fonts, light and dark mode with a toggle). There are two pages: the home page with the intro, and the resume page with a PDF download. The other home sections and the case study pages come next.
