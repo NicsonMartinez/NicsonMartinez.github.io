@@ -10,8 +10,9 @@ Shared styles live in `src/styles/`:
 |---|---|
 | `theme.css` | Color, font and size tokens (CSS custom properties) for both themes |
 | `global.css` | Base element styles, focus styles, the skip link, the `.container` layout and the theme-switch fade |
+| `buttons.css` | Shared pill buttons: `.button` plus `.button--primary` (filled) or `.button--secondary` (outline) |
 
-The `.button` styles currently live in `Intro.css`. Move them to `src/styles/` when a second section uses them.
+`.container` sets its padding with a shorthand, so a page that needs extra top or bottom padding on the same element uses a two-class selector (for example `.resume.container`) to win over it.
 
 ## Colors (R-030)
 

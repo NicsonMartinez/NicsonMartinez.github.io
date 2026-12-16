@@ -27,7 +27,7 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
 - [ ] **R-004** When the site is ready, it takes over https://nicsonmartinez.github.io and the 2019 site goes offline. R-003 must be done first.
 
 ### Content
-- [ ] **R-010** **Intro:** name, "Software Engineer", a one- or two-sentence summary (from the resume), and links to LinkedIn, GitHub and the resume.
+- [x] **R-010** **Intro:** name, "Software Engineer", links to LinkedIn, GitHub and the resume, and this summary: "Software engineer with 7+ years of experience, 6+ of them at Microsoft building production software, cloud infrastructure and data platforms for Microsoft Teams. Lately, I design spec-driven agentic workflows that make AI coding agents reliable teammates."
 - [ ] **R-011** **Case studies:** the two case studies below, each with a short summary (problem, what I did, headline result) linking to its own page on the site (R-016), plus a placeholder for a third.
   - *Decoupling a Call-Diagnostics Tool from a Partner Team's Service* (headline: partner-caused breaking issues went from about 10 a year to zero)
   - *Taking a 2-Billion-Row Data Platform to Sovereign Clouds* (headline: new cloud setup went from about 1–1.5 months to about a week)
@@ -40,8 +40,8 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
   - https://gist.github.com/NicsonMartinez/fa028bbef6a99758504cb06feabf4e9f
   - https://gist.github.com/NicsonMartinez/b8c2c07d736ed92ef718901fb91f02c8
 - [ ] **R-017** Once the case study pages are live, each gist starts with a line pointing readers to the page on the site.
-- [ ] **R-018** **Resume page:** the full resume as a page on the site. The content comes from the resume gist (https://gist.github.com/NicsonMartinez/a76dc6f4da6b8e482bfa1ad5abed717b), which matches `Nicson_Martinez_Resume_12_2_26.pdf`, except the summary leaves out the sentence "Targeting Senior Software Engineer and Forward Deployed Engineer roles." The intro's resume link (R-010) goes here.
-- [ ] **R-019** **Resume download:** the resume page offers `Nicson_Martinez_Resume_12_2_26.pdf` as a download, published under the name `Nicson_Martinez_Resume.pdf`.
+- [x] **R-018** **Resume page:** the full resume as a page on the site. The content comes from the resume gist (https://gist.github.com/NicsonMartinez/a76dc6f4da6b8e482bfa1ad5abed717b), which matches `Nicson_Martinez_Resume_12_2_26.pdf`, except the summary leaves out the sentence "Targeting Senior Software Engineer and Forward Deployed Engineer roles." The intro's resume link (R-010) goes here.
+- [x] **R-019** **Resume download:** the resume page offers `Nicson_Martinez_Resume_12_2_26.pdf` as a download, published under the name `Nicson_Martinez_Resume.pdf`.
 
 ### Design
 - [x] **R-030** A fresh design (nothing carried over from the 2019 site) built on a navy blue, brown and beige palette.
@@ -87,8 +87,6 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
   Why: it was a bootcamp exercise and doesn't reflect current work. The Prosper IT Consulting projects stay as earlier work because they were real team projects.
 - **D-011 · Show a placeholder for the spec-driven development case study** (R-011)
   Why: this rebuild is the example for that write-up, so it can't be finished until the site is. A "coming soon" card signals it's on the way.
-- **D-016 · The intro's resume link waits for the resume page** (R-010, R-018)
-  Why: R-010 asks for the link to go to the resume page, which doesn't exist yet. R-010 stays unchecked until R-018 adds the link. Remove this decision once R-018 is built.
 - **D-017 · The resume page leaves out the "Targeting…" sentence** (R-018)
   Why: naming the roles you're targeting suits a resume sent to a specific employer, but reads differently on a public page. The PDF keeps it.
 - **D-018 · The resume PDF is published without a date in its name** (R-019)

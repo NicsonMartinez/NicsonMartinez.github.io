@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import type { Theme } from '../theme';
 import { profile } from '../content/profile';
 import ThemeToggle from './ThemeToggle';
@@ -14,9 +15,9 @@ export default function Header({ theme, onToggleTheme }: Props) {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <a className="site-header__name" href="#top">
+        <Link className="site-header__name" to="/">
           {profile.name}
-        </a>
+        </Link>
         <ThemeToggle theme={theme} onToggle={onToggleTheme} />
       </div>
     </header>
