@@ -34,17 +34,18 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
   - *Decoupling a Call-Diagnostics Tool from a Partner Team's Service* (headline: partner-caused breaking issues went from about 10 a year to zero)
 - [x] **R-011a** The case studies section is called **Featured work**. Under the heading is this note: "**Note:** The Microsoft case studies are high-level descriptions of my own work, written from memory. They don't include internal data or documents." The cards go newest first.
 - [x] **R-011c** Each card has a tag saying where the work comes from: **Microsoft** on all three. The spec-driven card's summary says the workflow was built at Microsoft and then used to rebuild this portfolio site with Claude Code.
+- [x] **R-011d** **Tech on each card:** a short row of the main technologies under each card's title, based on the tech line at the top of its write-up, plus any Nicson adds (Spark on Sovereign Clouds).
 - [x] **R-011b** Each card shows a design diagram: the spec-driven card uses its workflow diagram, Sovereign Clouds uses its deployment diagram, and Decoupling uses its Phase 2 diagram.
-- [ ] **R-012** **Skills:** the "Core Skills" line from the resume, shown as a compact list (no cards, no "last updated" dates).
-- [ ] **R-013** **Experience:** the four roles from the resume (Microsoft Teams Data Platform, Microsoft LEAP, IntegraTouch, Prosper IT Consulting) with dates, and education.
-- [ ] **R-014** **Earlier work:** the Prosper IT Consulting projects (Management Portal, TravelScrape), linking to their gists, presented as earlier work below the case studies. The Pizza Order Drill isn't included.
-- [ ] **R-015** **Contact:** email address, LinkedIn and GitHub.
+- [ ] ~~**R-012** **Skills:** the "Core Skills" line from the resume, shown as a compact list (no cards, no "last updated" dates).~~ Dropped (D-022).
+- [ ] ~~**R-013** **Experience:** the four roles from the resume (Microsoft Teams Data Platform, Microsoft LEAP, IntegraTouch, Prosper IT Consulting) with dates, and education.~~ Dropped (D-022).
+- [ ] ~~**R-014** **Earlier work:** the Prosper IT Consulting projects (Management Portal, TravelScrape), linking to their gists, presented as earlier work below the case studies. The Pizza Order Drill isn't included.~~ Dropped (D-023).
+- [x] **R-015** **Contact:** a short "Get in touch" section at the bottom of the home page with the line "Interested in working together? I'd love to hear from you." and two buttons: Email (opens the visitor's mail app; the address isn't written out on the page) and LinkedIn. No GitHub button here, since GitHub isn't a place to be contacted (the intro keeps its GitHub link). No contact form.
 - [x] **R-016** **Case study pages:** each case study has its own page with the full write-up and its diagrams, in the site's design. The content starts from the current gists, word for word:
   - https://gist.github.com/NicsonMartinez/1d200af0844f74ac8a885a152cee99fa
   - https://gist.github.com/NicsonMartinez/fa028bbef6a99758504cb06feabf4e9f
   - https://gist.github.com/NicsonMartinez/b8c2c07d736ed92ef718901fb91f02c8
 - [ ] **R-017** Once the case study pages are live, each gist starts with a line pointing readers to the page on the site.
-- [x] **R-018** **Resume page:** the full resume as a page on the site. The content comes from the resume gist (https://gist.github.com/NicsonMartinez/a76dc6f4da6b8e482bfa1ad5abed717b), which matches `Nicson_Martinez_Resume_12_2_26.pdf`, except the summary leaves out the sentence "Targeting Senior Software Engineer and Forward Deployed Engineer roles." The intro's resume link (R-010) goes here.
+- [x] **R-018** **Resume page:** the full resume as a page on the site. The content comes from the resume gist (https://gist.github.com/NicsonMartinez/a76dc6f4da6b8e482bfa1ad5abed717b), which matches `Nicson_Martinez_Resume_12_2_26.pdf`, except the summary leaves out the sentence "Targeting Senior Software Engineer and Forward Deployed Engineer roles." The Prosper IT Consulting role has no links to the early project write-ups (D-023). The intro's resume link (R-010) goes here.
 - [x] **R-019** **Resume download:** the resume page offers `Nicson_Martinez_Resume_12_2_26.pdf` as a download, published under the name `Nicson_Martinez_Resume.pdf`.
 
 ### Design
@@ -93,9 +94,13 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
   Why: recent work is most relevant, so it goes first. "Featured work" avoids calling a section "Portfolio" on a portfolio site.
 - **D-021 · Tags show where each piece of work comes from** (R-011c)
   Why: a tag per card makes it clear which work was done at Microsoft, and a short note under the heading says the Microsoft case studies are high-level descriptions written from memory, without internal data or documents. The spec-driven card uses the same **Microsoft** tag because the workflow was built there; its summary explains that it was then used to rebuild this site, which a longer tag ("Microsoft → this site") made confusing.
+- **D-022 · Skills and experience live on the resume, not the home page** (R-011d, R-012, R-013)
+  The resume page already has the full skills list and job history, one click from the intro. Repeating them on the home page adds length without new information. Instead, each card shows the technologies used in that work, which keeps the keywords visible and shows them in context.
 - **D-020 · A diagram on each card** (R-011b)
   Why: a picture of the system shows the shape of the work at a glance and makes the section more inviting than text alone.
 - **D-017 · The resume page leaves out the "Targeting…" sentence** (R-018)
   Why: naming the roles you're targeting suits a resume sent to a specific employer, but reads differently on a public page. The PDF keeps it.
+- **D-023 · No earlier work on the site** (R-014, R-018)
+  Why: the three case studies are recent and strong, and projects from a 2019 internship next to them would lower the overall impression. The role stays on the resume, but without links to the Management Portal and TravelScrape write-ups, so they don't draw attention. The gists stay public.
 - **D-018 · The resume PDF is published without a date in its name** (R-019)
   Why: the download link stays the same when the resume is updated, and visitors don't see a date that can make it look old.
