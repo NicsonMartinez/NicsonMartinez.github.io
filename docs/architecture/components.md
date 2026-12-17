@@ -43,8 +43,8 @@ Pages use **React Router** (`react-router`). Why: it's the standard routing libr
 |---|---|---|
 | `/` | `HomePage` | R-010, R-011 (more home sections to come) |
 | `/resume` | `CaseStudies` | R-011, R-011a, R-011b | Reads `content/caseStudies.ts`. The whole card is clickable (the title link is stretched over it). Each card's diagram comes from `virtual:card-diagrams` (drawn at build time, see `deployment.md`); it's hidden from screen readers because the card text already says what it shows. |
-| `CaseStudyPage` | R-016 | Renders the write-up with `react-markdown` (plus `remark-gfm`). Code blocks marked `mermaid` become `MermaidDiagram`s; links to other sites open in a new tab. |
-| `MermaidDiagram` | R-016 | Loads Mermaid only when needed, draws the diagram in the site’s colors, and redraws on theme change. If drawing fails it shows the diagram text instead. |
+| `CaseStudyPage` | R-016, R-021 | Renders the write-up with `react-markdown` (plus `remark-gfm`). Code blocks marked `mermaid` become `MermaidDiagram`s, each named by the caption line that follows it in the write-up; links to other sites open in a new tab. |
+| `MermaidDiagram` | R-016, R-021 | Loads Mermaid only when needed, draws the diagram in the site’s colors, and redraws on theme change. If drawing fails it shows the diagram text instead. The drawing gets its caption as `aria-label` for screen readers. While the diagram is wider than its box (on phones), the box is focusable so keyboard users can scroll it with the arrow keys. |
 | `ResumePage` | R-018, R-019 |
 | `/case-studies/<slug>` | `CaseStudyPage` | R-016 (an unknown slug shows the home page) |
 | anything else | `HomePage` | |
