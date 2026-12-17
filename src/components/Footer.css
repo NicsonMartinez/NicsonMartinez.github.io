@@ -1,0 +1,15 @@
+.site-footer {
+  padding: 1.75rem 0 2.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  white-space: nowrap;
+  text-underline-offset: 0.2em;
+}

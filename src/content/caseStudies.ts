@@ -30,7 +30,7 @@ export const caseStudies: CaseStudy[] = [
     problem:
       'AI coding agents forget what they built between sessions, and their large changes are hard for engineers to understand and review.',
     whatIDid:
-      'Built a spec-driven workflow at Microsoft, with one spec per metric, then used it to rebuild this portfolio site with Claude Code: the engineer steers through the spec, and the AI does the building.',
+      'Built a spec-driven workflow at Microsoft, with one spec per metric, then used it to build the site you\'re reading with Claude Code: the engineer steers through the spec, and the AI does the building.',
     result:
       'Engineers review a short, readable spec instead of every line of code, and context carries over between AI sessions.',
     markdown: specDriven,

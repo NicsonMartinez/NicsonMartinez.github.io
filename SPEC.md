@@ -34,7 +34,7 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
   - *Taking a 2-Billion-Row Data Platform to Sovereign Clouds* (headline: new cloud setup went from about 1–1.5 months to about a week)
   - *Decoupling a Call-Diagnostics Tool from a Partner Team's Service* (headline: partner-caused breaking issues went from about 10 a year to zero)
 - [x] **R-011a** The case studies section is called **Featured work**. Under the heading is this note: "**Note:** The Microsoft case studies are high-level descriptions of my own work, written from memory. They don't include internal data or documents." The cards go newest first.
-- [x] **R-011c** Each card has a tag saying where the work comes from: **Microsoft** on all three. The spec-driven card's summary says the workflow was built at Microsoft and then used to rebuild this portfolio site with Claude Code.
+- [x] **R-011c** Each card has a tag saying where the work comes from: **Microsoft** on all three. The spec-driven card's summary says the workflow was built at Microsoft and then used to build the site the visitor is reading, with Claude Code.
 - [x] **R-011d** **Tech on each card:** a short row of the main technologies under each card's title, based on the tech line at the top of its write-up, plus any Nicson adds (Spark on Sovereign Clouds).
 - [x] **R-011b** Each card shows a design diagram: the spec-driven card uses its workflow diagram, Sovereign Clouds uses its deployment diagram, and Decoupling uses its Phase 2 diagram.
 - [ ] ~~**R-012** **Skills:** the "Core Skills" line from the resume, shown as a compact list (no cards, no "last updated" dates).~~ Dropped (D-022).
@@ -45,9 +45,11 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
   - https://gist.github.com/NicsonMartinez/1d200af0844f74ac8a885a152cee99fa
   - https://gist.github.com/NicsonMartinez/fa028bbef6a99758504cb06feabf4e9f
   - https://gist.github.com/NicsonMartinez/b8c2c07d736ed92ef718901fb91f02c8
+- [x] **R-016a** The spec-driven case study makes it clear that the site the visitor is reading was built with the workflow: a bold line in the summary saying so, a section called "How I built this site", direct links to `SPEC.md`, `CLAUDE.md`, `docs/architecture/` and the resume page's pull request, and a result saying how many reviewed pull requests built the site.
 - [x] **R-017** Once the case study pages are live, each gist starts with a line pointing readers to the page on the site: "> **Read it on my site:** this case study is also at [nicsonmartinez.github.io/case-studies/<slug>](<page address>), where the latest version lives." The site's copy of each write-up leaves this line out.
 - [x] **R-018** **Resume page:** the full resume as a page on the site. The content comes from the resume gist (https://gist.github.com/NicsonMartinez/a76dc6f4da6b8e482bfa1ad5abed717b), which matches `Nicson_Martinez_Resume_12_17_26.pdf`, except the summary leaves out the sentence "Targeting Senior Software Engineer and Forward Deployed Engineer roles." The Prosper IT Consulting role has no links to the early project write-ups (D-023). The intro's resume link (R-010) goes here.
 - [x] **R-019** **Resume download:** the resume page offers `Nicson_Martinez_Resume_12_17_26.pdf` as a download, published under the name `Nicson_Martinez_Resume.pdf`.
+- [x] **R-022** **Footer:** every page ends with the line "This site was built with a spec-driven agentic workflow and Claude Code." and a link to the spec-driven case study. On that case study's own page, the link goes to the site's repo instead.
 
 ### Design
 - [x] **R-030** A fresh design (nothing carried over from the 2019 site) built on a navy blue, brown and beige palette.

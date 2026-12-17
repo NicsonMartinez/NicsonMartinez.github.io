@@ -155,3 +155,8 @@
   background: var(--surface);
   font-size: 0.9em;
 }
+
+/* File names that are links (the spec-driven table): bolder, so they read as links. */
+.case-study__body a > code {
+  font-weight: 600;
+}

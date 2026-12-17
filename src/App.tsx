@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router';
+import Footer from './components/Footer';
 import Header from './components/Header';
 import HomePage from './pages/HomePage';
 import ResumePage from './pages/ResumePage';
@@ -30,6 +31,7 @@ export default function App() {
           </Routes>
         </Suspense>
       </main>
+      <Footer />
     </BrowserRouter>
   );
 }

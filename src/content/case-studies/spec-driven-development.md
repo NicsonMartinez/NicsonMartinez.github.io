@@ -1,10 +1,12 @@
-*Microsoft Teams Data Platform, then this portfolio · AI coding agents (GitHub Copilot CLI, Claude Code), Markdown specs, React, TypeScript, GitHub Actions*
+*Microsoft Teams Data Platform, then this site · AI coding agents (GitHub Copilot CLI, Claude Code), Markdown specs, React, TypeScript, GitHub Actions*
 
 **NOTE:** This write-up describes my work at Microsoft at a high level to showcase it in my portfolio. The part about this site is the real setup, and anyone can read it in the [site's repo](https://github.com/NicsonMartinez/NicsonMartinez.github.io).
 
 ## Summary
 
-At Microsoft, I built a spec-driven workflow for AI coding agents: a Markdown spec that people and AI both edit, kept in sync with the code, so the agent always knows what it built and why. It's an agentic workflow built to keep the engineer in the loop: the engineer steers through the spec, and the AI does the building. To show how it works in practice, I rebuilt my portfolio site the same way, using **Claude Code** as the AI coding agent. The spec says what the site does, Claude Code writes all the code, and I review every change before it ships.
+At Microsoft, I built a spec-driven workflow for AI coding agents: a Markdown spec that people and AI both edit, kept in sync with the code, so the agent always knows what it built and why. It's an agentic workflow built to keep the engineer in the loop: the engineer steers through the spec, and the AI does the building.
+
+**The site you're reading right now was built this way.** To show how the workflow works in practice, I rebuilt my portfolio with **Claude Code** as the AI coding agent: the spec says what the site does, Claude Code writes all the code, and I review every change before it ships. The [spec](https://github.com/NicsonMartinez/NicsonMartinez.github.io/blob/main/SPEC.md), the [rules the AI follows](https://github.com/NicsonMartinez/NicsonMartinez.github.io/blob/main/CLAUDE.md) and every [pull request](https://github.com/NicsonMartinez/NicsonMartinez.github.io/pulls?q=is%3Apr+is%3Amerged) are public, so you can check it yourself.
 
 ---
 
@@ -81,19 +83,19 @@ The context was also spread out. We worked with partner teams and checked with t
 - **The AI updated the spec in the same change as the code**, so the spec and the code never drifted apart.
 - **The result:** coding agents, working through GitHub Copilot CLI, got their implementation context from Markdown context files, and the spec stayed readable and in sync with the code.
 
-**What I learned:** splitting work into smaller pieces keeps each change easier to review, and I applied that while building my portfolio site. For the metrics we were building, though, that wasn't always possible in practice: a change often had to touch several jobs at once to stay consistent. That's exactly where the spec earns its place, because it gives the reviewer a short, readable summary of a change that's too big to read line by line.
+**What I learned:** splitting work into smaller pieces keeps each change easier to review, and I applied that while building this site. For the metrics we were building, though, that wasn't always possible in practice: a change often had to touch several jobs at once to stay consistent. That's exactly where the spec earns its place, because it gives the reviewer a short, readable summary of a change that's too big to read line by line.
 
 ---
 
-## Applying it to this site
+## How I built this site
 
-I rebuilt my portfolio from scratch in React and TypeScript, with an AI coding agent (Claude Code) writing all the code. The repo has three kinds of files that drive the work:
+I rebuilt my portfolio from scratch in React and TypeScript, with an AI coding agent (Claude Code) writing all the code. Everything below is public in the [site's repo](https://github.com/NicsonMartinez/NicsonMartinez.github.io). Three kinds of files drive the work:
 
 | File | What it holds |
 |---|---|
-| `SPEC.md` | **What** the site does: requirements with IDs and checkboxes, open questions, and product decisions with a one-line "why" |
-| `docs/architecture/` | **How** it's built: components, styling, deployment, and the reasons for technical choices |
-| `CLAUDE.md` | The rules the AI follows on every change |
+| [`SPEC.md`](https://github.com/NicsonMartinez/NicsonMartinez.github.io/blob/main/SPEC.md) | **What** the site does: requirements with IDs and checkboxes, open questions, and product decisions with a one-line "why" |
+| [`docs/architecture/`](https://github.com/NicsonMartinez/NicsonMartinez.github.io/tree/main/docs/architecture) | **How** it's built: components, styling, deployment, and the reasons for technical choices |
+| [`CLAUDE.md`](https://github.com/NicsonMartinez/NicsonMartinez.github.io/blob/main/CLAUDE.md) | The rules the AI follows on every change |
 
 The rules in `CLAUDE.md` are the heart of it:
 
@@ -102,7 +104,7 @@ The rules in `CLAUDE.md` are the heart of it:
 - In the same change: check off finished requirements, update the docs, and mention the requirement IDs in the commit and pull request.
 - Ask instead of guessing, and never invent facts, numbers or dates in the site's content.
 
-A typical change looks like this. For the resume page, I added two requirements (R-018 for the page, R-019 for the PDF download), answered the agent's open questions in the spec, and let it build. The pull request contained the page, the spec with both requirements checked off, and updated architecture docs. One temporary decision was removed too, because it no longer applied.
+A typical change looks like this. For the resume page, I added two requirements (R-018 for the page, R-019 for the PDF download), answered the agent's open questions in the spec, and let it build. The [pull request](https://github.com/NicsonMartinez/NicsonMartinez.github.io/pull/3) contained the page, the spec with both requirements checked off, and updated architecture docs. One temporary decision was removed too, because it no longer applied.
 
 ### Changes I made along the way
 
@@ -140,7 +142,7 @@ The first version of the method didn't survive contact with a real project uncha
 
 ## Results
 
-- The site was built through a series of small pull requests, each one tied to requirement IDs in the spec, and each one reviewed locally before it was pushed.
+- This site was built through more than a dozen small [pull requests](https://github.com/NicsonMartinez/NicsonMartinez.github.io/pulls?q=is%3Apr+is%3Amerged), each one tied to requirement IDs in the spec, and each one reviewed locally before it was pushed.
 - The spec stayed short enough to read in a few minutes, because technical choices and temporary decisions don't live in it.
 - Anyone, a person or an AI agent, can open `SPEC.md` and see what the site does, what's left to build, and why it looks the way it does.
 
