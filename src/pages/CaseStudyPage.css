@@ -126,3 +126,32 @@
   font-size: 0.85rem;
   white-space: pre;
 }
+
+/* --- Tables and inline code (used by the spec-driven write-up) --- */
+
+.case-study__body table {
+  width: 100%;
+  margin: 1.25rem 0;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.case-study__body th,
+.case-study__body td {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.case-study__body th {
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.case-study__body :not(pre) > code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: var(--surface);
+  font-size: 0.9em;
+}

@@ -2,6 +2,7 @@
 // this one, word for word from the gists (title moved into `title` below, and
 // the note moved below the tech line). The site is the source of truth (D-007).
 import decoupling from './case-studies/decoupling-diagnostics-tool.md?raw';
+import specDriven from './case-studies/spec-driven-development.md?raw';
 import sovereign from './case-studies/sovereign-cloud-data-platform.md?raw';
 import type { CaseStudySlug } from './case-study-slugs';
 
@@ -19,6 +20,18 @@ export type CaseStudy = {
 
 // Newest first (D-019).
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: 'spec-driven-development',
+    tag: 'Microsoft',
+    title: 'Spec-Driven Development: An Agentic Workflow That Keeps Engineers in the Loop',
+    problem:
+      'AI coding agents forget what they built between sessions, and their large changes are hard for engineers to understand and review.',
+    whatIDid:
+      'Built a spec-driven workflow at Microsoft, with one spec per metric, then used it to rebuild this portfolio site with Claude Code: the engineer steers through the spec, and the AI does the building.',
+    result:
+      'Engineers review a short, readable spec instead of every line of code, and context carries over between AI sessions.',
+    markdown: specDriven,
+  },
   {
     slug: 'sovereign-cloud-data-platform',
     tag: 'Microsoft',
@@ -43,15 +56,9 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-// The third case study (D-011): shown as "coming soon", last until it's
-// published (D-019). Its card diagram is in card-diagrams.ts.
-export const upcomingCaseStudy = {
-  key: 'spec-driven-development',
-  tag: 'Microsoft → this site',
-  title: 'Spec-Driven Development: Rebuilding This Site',
-  description:
-    'A spec-driven workflow I built at Microsoft, now applied to rebuilding this site: a spec that both people and AI coding agents keep up to date.',
-};
+// Shown under the Featured work heading (R-011a).
+export const featuredWorkNote =
+  "The Microsoft case studies are high-level descriptions of my own work, written from memory. They don't include internal data or documents.";
 
 export function findCaseStudy(slug: string | undefined) {
   return caseStudies.find((study) => study.slug === slug);

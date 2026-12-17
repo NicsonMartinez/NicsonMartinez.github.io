@@ -28,18 +28,19 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
 
 ### Content
 - [x] **R-010** **Intro:** name, "Software Engineer", links to LinkedIn, GitHub and the resume, and this summary: "Software engineer with 7+ years of experience, 6+ of them at Microsoft building production software, cloud infrastructure and data platforms for Microsoft Teams. Lately, I design spec-driven agentic workflows that make AI coding agents reliable teammates."
-- [x] **R-011** **Case studies:** the two case studies below, each with a short summary (problem, what I did, headline result) linking to its own page on the site (R-016), plus a placeholder for a third.
+- [x] **R-011** **Case studies:** the three case studies below, newest first, each with a short summary (problem, what I did, headline result) linking to its own page on the site (R-016).
+  - *Spec-Driven Development: An Agentic Workflow That Keeps Engineers in the Loop* (headline: engineers review a short, readable spec instead of every line of code, and context carries over between AI sessions)
   - *Taking a 2-Billion-Row Data Platform to Sovereign Clouds* (headline: new cloud setup went from about 1–1.5 months to about a week)
   - *Decoupling a Call-Diagnostics Tool from a Partner Team's Service* (headline: partner-caused breaking issues went from about 10 a year to zero)
-  - *Placeholder:* a write-up on spec-driven development, using this site's rebuild as the example. Marked as coming soon, with no page yet.
-- [x] **R-011a** The case studies section is called **Featured work**, with no intro line. The cards go newest first; the coming-soon card goes last until its write-up is published, then moves to the top.
-- [x] **R-011c** Each card has a tag saying where the work comes from: **Microsoft** on Sovereign Clouds and Decoupling, and **Microsoft → this site** on the spec-driven card, whose description reads: "A spec-driven workflow I built at Microsoft, now applied to rebuilding this site: a spec that both people and AI coding agents keep up to date."
-- [x] **R-011b** Each card shows a design diagram: Sovereign Clouds uses its deployment diagram, Decoupling uses its Phase 2 diagram, and the spec-driven card gets a new diagram of the workflow (spec → AI agent → code and docs → my review → merge).
+- [x] **R-011a** The case studies section is called **Featured work**. Under the heading is this note: "**Note:** The Microsoft case studies are high-level descriptions of my own work, written from memory. They don't include internal data or documents." The cards go newest first.
+- [x] **R-011c** Each card has a tag saying where the work comes from: **Microsoft** on all three. The spec-driven card's summary says the workflow was built at Microsoft and then used to rebuild this portfolio site with Claude Code.
+- [x] **R-011b** Each card shows a design diagram: the spec-driven card uses its workflow diagram, Sovereign Clouds uses its deployment diagram, and Decoupling uses its Phase 2 diagram.
 - [ ] **R-012** **Skills:** the "Core Skills" line from the resume, shown as a compact list (no cards, no "last updated" dates).
 - [ ] **R-013** **Experience:** the four roles from the resume (Microsoft Teams Data Platform, Microsoft LEAP, IntegraTouch, Prosper IT Consulting) with dates, and education.
 - [ ] **R-014** **Earlier work:** the Prosper IT Consulting projects (Management Portal, TravelScrape), linking to their gists, presented as earlier work below the case studies. The Pizza Order Drill isn't included.
 - [ ] **R-015** **Contact:** email address, LinkedIn and GitHub.
 - [x] **R-016** **Case study pages:** each case study has its own page with the full write-up and its diagrams, in the site's design. The content starts from the current gists, word for word:
+  - https://gist.github.com/NicsonMartinez/1d200af0844f74ac8a885a152cee99fa
   - https://gist.github.com/NicsonMartinez/fa028bbef6a99758504cb06feabf4e9f
   - https://gist.github.com/NicsonMartinez/b8c2c07d736ed92ef718901fb91f02c8
 - [ ] **R-017** Once the case study pages are live, each gist starts with a line pointing readers to the page on the site.
@@ -88,12 +89,10 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
   Why: a page is quick to read on any device, and a PDF is what recruiters need to save or attach.
 - **D-010 · Drop the Pizza Order Drill** (R-014)
   Why: it was a bootcamp exercise and doesn't reflect current work. The Prosper IT Consulting projects stay as earlier work because they were real team projects.
-- **D-011 · Show a placeholder for the spec-driven development case study** (R-011)
-  Why: this rebuild is the example for that write-up, so it can't be finished until the site is. A "coming soon" card signals it's on the way.
-- **D-019 · Featured work, newest first, with the coming-soon card last** (R-011a)
-  Why: recent work is most relevant, so it goes first. "Featured work" avoids calling a section "Portfolio" on a portfolio site. A placeholder at the top would make unfinished work the first thing visitors see, so it stays last until it's written.
+- **D-019 · Featured work, newest first** (R-011a)
+  Why: recent work is most relevant, so it goes first. "Featured work" avoids calling a section "Portfolio" on a portfolio site.
 - **D-021 · Tags show where each piece of work comes from** (R-011c)
-  Why: a tag per card makes it clear which work was done at Microsoft, so the section needs no intro line. Each Microsoft write-up already says it's described at a high level in its own note. The spec-driven method was built at Microsoft and is shown here on this site, which "Microsoft → this site" says in three words.
+  Why: a tag per card makes it clear which work was done at Microsoft, and a short note under the heading says the Microsoft case studies are high-level descriptions written from memory, without internal data or documents. The spec-driven card uses the same **Microsoft** tag because the workflow was built there; its summary explains that it was then used to rebuild this site, which a longer tag ("Microsoft → this site") made confusing.
 - **D-020 · A diagram on each card** (R-011b)
   Why: a picture of the system shows the shape of the work at a glance and makes the section more inviting than text alone.
 - **D-017 · The resume page leaves out the "Targeting…" sentence** (R-018)

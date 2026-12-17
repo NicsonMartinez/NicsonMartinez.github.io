@@ -1,10 +1,10 @@
 import { Link } from 'react-router';
 import diagrams from 'virtual:card-diagrams';
-import { caseStudies, upcomingCaseStudy } from '../content/caseStudies';
+import { caseStudies, featuredWorkNote } from '../content/caseStudies';
 import './CaseStudies.css';
 
 // The Featured work section on the home page (R-011, R-011a, R-011b, R-011c): a card per
-// case study, newest first, then the "coming soon" card (D-011, D-019).
+// case study, newest first (D-019).
 export default function CaseStudies() {
   return (
     <section id="featured-work" className="case-studies" aria-labelledby="featured-work-heading">
@@ -12,6 +12,9 @@ export default function CaseStudies() {
         <h2 id="featured-work-heading" className="section-heading">
           Featured work
         </h2>
+        <p className="case-studies__note">
+          <strong>Note:</strong> {featuredWorkNote}
+        </p>
         <ul className="case-studies__list">
           {caseStudies.map((study) => (
             <li key={study.slug} className="case-card">
@@ -40,17 +43,6 @@ export default function CaseStudies() {
               </div>
             </li>
           ))}
-          <li className="case-card case-card--upcoming">
-            <CardDiagram name={upcomingCaseStudy.key} />
-            <div className="case-card__content">
-              <div className="case-card__tags">
-                <span className="case-card__tag">{upcomingCaseStudy.tag}</span>
-                <span className="case-card__badge">Coming soon</span>
-              </div>
-              <h3 className="case-card__title">{upcomingCaseStudy.title}</h3>
-              <p className="case-card__description">{upcomingCaseStudy.description}</p>
-            </div>
-          </li>
         </ul>
       </div>
     </section>
