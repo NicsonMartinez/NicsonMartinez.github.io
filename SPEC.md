@@ -45,7 +45,7 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
   - https://gist.github.com/NicsonMartinez/1d200af0844f74ac8a885a152cee99fa
   - https://gist.github.com/NicsonMartinez/fa028bbef6a99758504cb06feabf4e9f
   - https://gist.github.com/NicsonMartinez/b8c2c07d736ed92ef718901fb91f02c8
-- [ ] **R-017** Once the case study pages are live, each gist starts with a line pointing readers to the page on the site.
+- [x] **R-017** Once the case study pages are live, each gist starts with a line pointing readers to the page on the site: "> **Read it on my site:** this case study is also at [nicsonmartinez.github.io/case-studies/<slug>](<page address>), where the latest version lives." The site's copy of each write-up leaves this line out.
 - [x] **R-018** **Resume page:** the full resume as a page on the site. The content comes from the resume gist (https://gist.github.com/NicsonMartinez/a76dc6f4da6b8e482bfa1ad5abed717b), which matches `Nicson_Martinez_Resume_12_2_26.pdf`, except the summary leaves out the sentence "Targeting Senior Software Engineer and Forward Deployed Engineer roles." The Prosper IT Consulting role has no links to the early project write-ups (D-023). The intro's resume link (R-010) goes here.
 - [x] **R-019** **Resume download:** the resume page offers `Nicson_Martinez_Resume_12_2_26.pdf` as a download, published under the name `Nicson_Martinez_Resume.pdf`.
 

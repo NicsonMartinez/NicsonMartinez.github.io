@@ -94,7 +94,7 @@ Text that appears on the site lives in `src/content/`, not inside components, so
 
 ### Case studies
 
-- Each write-up in `content/case-studies/` is the gist text word for word, with two layout changes: the title moved into `caseStudies.ts` (the page shows it as the heading), and the note moved below the tech line.
+- Each write-up in `content/case-studies/` is the gist text word for word, with three layout changes: the title moved into `caseStudies.ts` (the page shows it as the heading), the note moved below the tech line, and the gist's "Read it on my site" line (R-017) left out.
 - The card summaries (problem, what I did, result) in `caseStudies.ts` restate the write-up; they don’t add facts.
 - Since the site is the source of truth (D-007), edit the Markdown here first, then copy changes to the gist.
 - The section is called **Featured work** on the site; in code and addresses the items are still case studies (`/case-studies/<slug>`).
