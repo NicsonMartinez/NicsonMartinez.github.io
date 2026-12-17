@@ -7,17 +7,10 @@
 export type CardDiagram = { fromFile: string; block: number } | { code: string };
 
 export const cardDiagrams: Record<string, CardDiagram> = {
+  // The workflow: the engineer steers through the spec, the agent builds.
+  'spec-driven-development': { fromFile: 'spec-driven-development.md', block: 0 },
   // The deployment diagram: one codebase, a stage per cloud.
   'sovereign-cloud-data-platform': { fromFile: 'sovereign-cloud-data-platform.md', block: 1 },
   // Phase 2: the design after decoupling.
   'decoupling-diagnostics-tool': { fromFile: 'decoupling-diagnostics-tool.md', block: 2 },
-  // The spec-driven workflow used to build this site.
-  'spec-driven-development': {
-    code: `flowchart LR
-  spec["Spec<br/>requirements + decisions"] --> agent["AI coding agent"]
-  agent --> change["Code, spec and<br/>docs updated together"]
-  change --> review["My review"]
-  review -- "changes" --> spec
-  review -- "approved" --> merge["Merge and deploy"]`,
-  },
 };

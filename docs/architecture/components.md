@@ -13,7 +13,7 @@ src/
   content/
     profile.ts              ← name, title, summary and links, from the resume
     resume.ts               ← full resume content (summary, skills, roles, education, PDF name)
-    caseStudies.ts          ← case study titles, tags, card summaries and order
+    caseStudies.ts          ← case study titles, tags, card summaries, order, and the Featured work note
     card-diagrams.ts        ← which diagram each Featured work card shows
     case-study-slugs.ts     ← case study page addresses (also read by vite.config.ts)
     case-studies/*.md       ← the full case study write-ups, from the gists
@@ -66,8 +66,7 @@ App                         ← calls useTheme(); sets up the router
 └── <main>
     ├── HomePage            ← at /
     │   ├── Intro           ← title, name, summary, and Resume, LinkedIn and GitHub buttons (R-010)
-    │   └── CaseStudies     ← Featured work: a card per case study (newest first), then the
-    │                         "coming soon" card (R-011, R-011a, R-011b, D-011, D-019)
+    │   └── CaseStudies     ← Featured work: the note, then a card per case study, newest first (R-011, R-011a, R-011b, D-019)
     ├── CaseStudyPage       ← at /case-studies/<slug>: back link, "Featured work" label, title, then the write-up (R-016)
     │   └── MermaidDiagram  ← one per diagram in the write-up
     └── ResumePage          ← at /resume: header with contact links and the PDF download,
@@ -96,8 +95,8 @@ Text that appears on the site lives in `src/content/`, not inside components, so
 - The card summaries (problem, what I did, result) in `caseStudies.ts` restate the write-up; they don’t add facts.
 - Since the site is the source of truth (D-007), edit the Markdown here first, then copy changes to the gist.
 - The section is called **Featured work** on the site; in code and addresses the items are still case studies (`/case-studies/<slug>`).
-- Each card has a `tag` saying where the work comes from (R-011c, D-021), shown as a filled pill above the title. "Coming soon" is a separate outlined pill.
-- Cards go newest first (D-019): the order of the `caseStudies` array is the order on the page. The coming-soon card stays last until it's published.
+- Each card has a `tag` saying where the work comes from (R-011c, D-021), shown as a filled pill above the title.
+- Cards go newest first (D-019): the order of the `caseStudies` array is the order on the page.
 - **Adding a case study:** add its slug to `case-study-slugs.ts`, its Markdown file to `case-studies/`, an entry in `caseStudies.ts` (in date order), and its card diagram in `card-diagrams.ts` (usually a `fromFile` + `block` reference to one of its own diagrams).
 
 ## Libraries
