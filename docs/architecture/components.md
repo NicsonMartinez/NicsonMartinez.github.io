@@ -68,7 +68,7 @@ App                         ← calls useTheme(); sets up the router
     ├── HomePage            ← at /
     │   ├── Intro           ← title, name, summary, and Resume, LinkedIn and GitHub buttons (R-010)
     │   ├── CaseStudies     ← Featured work: the note, then a card per case study, newest first (R-011, R-011a, R-011b, D-019)
-    │   └── Contact         ← Get in touch: a line and Email and LinkedIn buttons (R-015)
+    │   └── Contact         ← Get in touch: a line, then the email and LinkedIn addresses as text links (R-015)
     ├── CaseStudyPage       ← at /case-studies/<slug>: back link, "Featured work" label, title, then the write-up (R-016)
     │   └── MermaidDiagram  ← one per diagram in the write-up
     └── ResumePage          ← at /resume: header with contact links and the PDF download,
@@ -83,7 +83,7 @@ App                         ← calls useTheme(); sets up the router
 | `Header` | R-031 | Receives `theme` and `onToggleTheme` as props. Navigation links go here as sections are added. |
 | `ThemeToggle` | R-031 | Stateless: shows a moon in light mode and a sun in dark mode, and calls `onToggle` when clicked. |
 | `Intro` | R-010 | Reads its text from `content/profile.ts`. The Resume button links to `/resume`. |
-| `Contact` | R-015 | Reads the line and links from `content/profile.ts`. The Email button is a `mailto:` link, so the address isn't written out on the page. |
+| `Contact` | R-015 | Reads the line and links from `content/profile.ts`. The email address is written out and links to `mailto:`, so visitors can copy it or click it. |
 | `ResumePage` | R-018, R-019 | Reads everything from `content/resume.ts`. The download link points to `<base>/Nicson_Martinez_Resume.pdf` in `public/`. |
 
 ## Content
