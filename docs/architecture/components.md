@@ -49,7 +49,7 @@ Pages use **React Router** (`react-router`). Why: it's the standard routing libr
 | `/case-studies/<slug>` | `CaseStudyPage` | R-016 (an unknown slug shows the home page) |
 | anything else | `HomePage` | |
 
-- The router's `basename` is `import.meta.env.BASE_URL`, so addresses work under `/new-portfolio/` now and `/` after the switch.
+- The router's `basename` is `import.meta.env.BASE_URL`, so addresses work under any base path. Since the switch (R-004) it is `/`.
 - Each page sets the browser tab title when it opens.
 - `ScrollToTop` in `App.tsx` scrolls to the top whenever the page changes.
 - `CaseStudyPage` is loaded only when a case study is opened (`React.lazy`), so the home page doesn’t download the Markdown and diagram code.

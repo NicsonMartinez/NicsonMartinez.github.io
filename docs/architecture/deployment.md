@@ -26,8 +26,8 @@ GitHub serves a repo's site from a sub-path unless the repo is named `<owner>.gi
 
 | Repo name | Site address | Base path |
 |---|---|---|
-| `new-portfolio` (while previewing) | https://nicsonmartinez.github.io/new-portfolio/ | `/new-portfolio/` |
-| `NicsonMartinez.github.io` (after the switch) | https://nicsonmartinez.github.io/ | `/` |
+| `NicsonMartinez.github.io` (this repo, since the switch) | https://nicsonmartinez.github.io/ | `/` |
+| any other name, such as `new-portfolio` before the switch | https://nicsonmartinez.github.io/<name>/ | `/<name>/` |
 
 The workflow sets the `BASE_PATH` environment variable from the repo name, and `vite.config.ts` reads it. Why: renaming this repo to `NicsonMartinez.github.io` at the switch (R-004) then needs no code change. When `BASE_PATH` isn't set, as in local development, the base path is `/`. Links to files in `public/` should go through `import.meta.env.BASE_URL` so they work under both paths.
 
@@ -37,7 +37,7 @@ The `cardDiagramImages` plugin in `vite.config.ts` draws each Featured work card
 
 ## Page addresses
 
-GitHub Pages only serves files that exist, so opening `/new-portfolio/resume/` directly (or refreshing it) would normally give a 404. The `pageFiles` plugin in `vite.config.ts` fixes this after each build:
+GitHub Pages only serves files that exist, so opening `/resume/` directly (or refreshing it) would normally give a 404. The `pageFiles` plugin in `vite.config.ts` fixes this after each build:
 
 - It copies `dist/index.html` to `dist/<route>/index.html` for every path in `pageRoutes` (`resume`, plus `case-studies/<slug>` for each slug in `src/content/case-study-slugs.ts`), so each page address has a real file. The app loads and the router shows the right page.
 - It also copies `index.html` to `dist/404.html`, so any other address still loads the app (which shows the home page).
@@ -50,11 +50,13 @@ Keep `pageRoutes` in sync with the routes in `src/App.tsx`. Case study pages are
 
 ## The switch to nicsonmartinez.github.io (R-004)
 
-*Not done yet.* Planned steps:
+*Done on 2026-12-17.* What was done:
 
-1. Confirm the new site is complete and R-003 is done.
-2. Rename the 2019 repo from `NicsonMartinez.github.io` to `portfolio-2019`. The main address goes offline at this point, so do steps 2 and 3 back to back.
-3. Rename this repo from `new-portfolio` to `NicsonMartinez.github.io`.
-4. Run the deploy workflow (push to `main` or run it by hand). It detects the new name and builds with base path `/`.
-5. Check the main address and a gist image, then make `portfolio-2019` private or archive it.
-6. Update the local clone's remote: `git remote set-url origin https://github.com/NicsonMartinez/NicsonMartinez.github.io.git`.
+1. Renamed the 2019 repo from `NicsonMartinez.github.io` to `portfolio-2019`. It stays a normal public repo.
+2. Renamed this repo from `new-portfolio` to `NicsonMartinez.github.io`.
+3. Turned off GitHub Pages on `portfolio-2019`, so the 2019 site isn't served at `/portfolio-2019/`. GitHub doesn't allow turning off Pages on a `<owner>.github.io` repo, so this has to happen after the rename.
+4. Ran the deploy workflow by hand. It detected the new name and built with base path `/`.
+5. Checked the main address, every page, the resume PDF and a gist image.
+6. Updated the local clones' remotes.
+
+The old preview address (`/new-portfolio/`) now returns 404. GitHub redirects the old repo address (github.com/NicsonMartinez/new-portfolio) to this repo, as long as no new repo takes that name.
