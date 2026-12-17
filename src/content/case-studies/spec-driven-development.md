@@ -1,6 +1,6 @@
 *Microsoft Teams Data Platform, then this portfolio · AI coding agents (GitHub Copilot CLI, Claude Code), Markdown specs, React, TypeScript, GitHub Actions*
 
-**NOTE:** This write-up describes my work at Microsoft at a high level to showcase it in my portfolio. The part about this site is the real setup, and anyone can read it in the [new-portfolio repo](https://github.com/NicsonMartinez/new-portfolio).
+**NOTE:** This write-up describes my work at Microsoft at a high level to showcase it in my portfolio. The part about this site is the real setup, and anyone can read it in the [site's repo](https://github.com/NicsonMartinez/NicsonMartinez.github.io).
 
 ## Summary
 
