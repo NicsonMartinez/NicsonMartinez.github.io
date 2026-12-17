@@ -1,6 +1,6 @@
 // Resume content (R-018). Source: the resume gist
 // https://gist.github.com/NicsonMartinez/a76dc6f4da6b8e482bfa1ad5abed717b,
-// which matches Nicson_Martinez_Resume_12_2_26.pdf. The summary leaves out the
+// which matches Nicson_Martinez_Resume_12_17_26.pdf. The summary leaves out the
 // "Targeting…" sentence (D-017), and the Prosper IT role has no project links (D-023). Keep this in sync with the gist and the PDF.
 
 export type Role = {
@@ -15,7 +15,7 @@ export const resume = {
   location: 'New York, NY',
   email: 'martineznicson@gmail.com',
   summary:
-    'Software engineer with 6+ years at Microsoft building production software, cloud infrastructure, and data platforms for Microsoft Teams. Maintained Synapse pipelines processing 2 billion rows (1 TB) a day, led tooling that helps diagnose issues for 320 million active users, and cut delivery time for a representative project 90% (20 days to 2) with a spec-driven agentic workflow.',
+    'Software engineer with 7+ years of experience, 6+ of them at Microsoft building production software, cloud infrastructure, and data platforms for Microsoft Teams. Maintained Synapse pipelines processing 2 billion rows (1 TB) a day, led tooling that helps diagnose issues for 320 million active users, and cut delivery time for a representative project 90% (20 days to 2) with a spec-driven agentic workflow.',
   skills: [
     'C#/.NET',
     'Python',
