@@ -69,10 +69,10 @@ function cardDiagramImages(): Plugin {
   };
 }
 
-// The site is served from a sub-path while it's previewed at
-// nicsonmartinez.github.io/new-portfolio/, and from the root once this repo
-// becomes NicsonMartinez.github.io. The deploy workflow sets BASE_PATH from the
-// repo name, so the switch (R-004) needs no code change.
+// The site is served from the root since this repo became NicsonMartinez.github.io
+// (R-004). Before that it was previewed at nicsonmartinez.github.io/new-portfolio/.
+// The deploy workflow sets BASE_PATH from the repo name, so the switch needed no
+// code change.
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   plugins: [react(), cardDiagramImages(), pageFiles()],
