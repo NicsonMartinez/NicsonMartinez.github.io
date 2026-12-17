@@ -1,17 +1,14 @@
 // Resume content (R-018). Source: the resume gist
 // https://gist.github.com/NicsonMartinez/a76dc6f4da6b8e482bfa1ad5abed717b,
 // which matches Nicson_Martinez_Resume_12_2_26.pdf. The summary leaves out the
-// "Targeting…" sentence (D-017). Keep this in sync with the gist and the PDF.
-
-export type Link = { label: string; href: string };
+// "Targeting…" sentence (D-017), and the Prosper IT role has no project links (D-023). Keep this in sync with the gist and the PDF.
 
 export type Role = {
   title: string;
   organization: string;
   location: string;
   dates: string;
-  // Each bullet is plain text; `links` are shown after the bullet they belong to.
-  bullets: { text: string; links?: Link[] }[];
+  bullets: { text: string }[];
 };
 
 export const resume = {
@@ -89,10 +86,6 @@ export const resume = {
       bullets: [
         {
           text: 'Contributed to multiple Agile software development projects, building features for a C# ASP.NET MVC application using Entity Framework and SQL, and developing a Python/Django flight-search application integrated with the Amadeus API for real-time flight data.',
-          links: [
-            { label: 'Management Portal write-up', href: 'https://gist.github.com/NicsonMartinez/7e713a191247dbd63a5552a18b3dd356' },
-            { label: 'TravelScrape write-up', href: 'https://gist.github.com/NicsonMartinez/a2622d0747668e8ce25fb5206263e2e1' },
-          ],
         },
       ],
     },

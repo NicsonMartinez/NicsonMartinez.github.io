@@ -26,6 +26,11 @@ export default function CaseStudies() {
                 <h3 className="case-card__title">
                   <Link to={`/case-studies/${study.slug}`}>{study.title}</Link>
                 </h3>
+                <ul className="case-card__tech" aria-label="Technologies">
+                  {study.tech.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
                 <dl className="case-card__summary">
                   <div>
                     <dt>Problem</dt>

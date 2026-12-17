@@ -25,6 +25,7 @@ src/
     Header.tsx / .css       ← top bar
     ThemeToggle.tsx / .css  ← light/dark switch button
     Intro.tsx / .css        ← intro section
+    Contact.tsx / .css      ← Get in touch section
     CaseStudies.tsx / .css  ← the Featured work section: a card per case study, with diagrams
     MermaidDiagram.tsx      ← draws a diagram from Mermaid text
   styles/
@@ -66,7 +67,8 @@ App                         ← calls useTheme(); sets up the router
 └── <main>
     ├── HomePage            ← at /
     │   ├── Intro           ← title, name, summary, and Resume, LinkedIn and GitHub buttons (R-010)
-    │   └── CaseStudies     ← Featured work: the note, then a card per case study, newest first (R-011, R-011a, R-011b, D-019)
+    │   ├── CaseStudies     ← Featured work: the note, then a card per case study, newest first (R-011, R-011a, R-011b, D-019)
+    │   └── Contact         ← Get in touch: a line, then the email and LinkedIn addresses as text links (R-015)
     ├── CaseStudyPage       ← at /case-studies/<slug>: back link, "Featured work" label, title, then the write-up (R-016)
     │   └── MermaidDiagram  ← one per diagram in the write-up
     └── ResumePage          ← at /resume: header with contact links and the PDF download,
@@ -81,6 +83,7 @@ App                         ← calls useTheme(); sets up the router
 | `Header` | R-031 | Receives `theme` and `onToggleTheme` as props. Navigation links go here as sections are added. |
 | `ThemeToggle` | R-031 | Stateless: shows a moon in light mode and a sun in dark mode, and calls `onToggle` when clicked. |
 | `Intro` | R-010 | Reads its text from `content/profile.ts`. The Resume button links to `/resume`. |
+| `Contact` | R-015 | Reads the line and links from `content/profile.ts`. The email address is written out and links to `mailto:`, so visitors can copy it or click it. |
 | `ResumePage` | R-018, R-019 | Reads everything from `content/resume.ts`. The download link points to `<base>/Nicson_Martinez_Resume.pdf` in `public/`. |
 
 ## Content
@@ -95,6 +98,7 @@ Text that appears on the site lives in `src/content/`, not inside components, so
 - The card summaries (problem, what I did, result) in `caseStudies.ts` restate the write-up; they don’t add facts.
 - Since the site is the source of truth (D-007), edit the Markdown here first, then copy changes to the gist.
 - The section is called **Featured work** on the site; in code and addresses the items are still case studies (`/case-studies/<slug>`).
+- Each card lists its main technologies (`tech`) as small outlined chips under the title (R-011d, D-022). They're based on the tech line at the top of the write-up, and the spec lists any additions.
 - Each card has a `tag` saying where the work comes from (R-011c, D-021), shown as a filled pill above the title.
 - Cards go newest first (D-019): the order of the `caseStudies` array is the order on the page.
 - **Adding a case study:** add its slug to `case-study-slugs.ts`, its Markdown file to `case-studies/`, an entry in `caseStudies.ts` (in date order), and its card diagram in `card-diagrams.ts` (usually a `fromFile` + `block` reference to one of its own diagrams).

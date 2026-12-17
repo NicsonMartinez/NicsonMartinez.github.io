@@ -10,5 +10,8 @@ export const profile = {
   links: {
     linkedIn: 'https://www.linkedin.com/in/nicsonm/',
     gitHub: 'https://github.com/NicsonMartinez',
+    email: 'mailto:martineznicson@gmail.com',
   },
+  // The Get in touch section (R-015).
+  contactLine: "Interested in working together? I'd love to hear from you.",
 } as const;

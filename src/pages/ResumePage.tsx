@@ -62,15 +62,6 @@ export default function ResumePage() {
               {role.bullets.map((bullet) => (
                 <li key={bullet.text}>
                   {bullet.text}
-                  {'links' in bullet && bullet.links && (
-                    <span className="resume__bullet-links">
-                      {bullet.links.map((link) => (
-                        <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
-                          {link.label}
-                        </a>
-                      ))}
-                    </span>
-                  )}
                 </li>
               ))}
             </ul>

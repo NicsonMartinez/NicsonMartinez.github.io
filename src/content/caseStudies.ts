@@ -11,6 +11,8 @@ export type CaseStudy = {
   // Where the work comes from, shown as a tag on the card (R-011c).
   tag: string;
   title: string;
+  // Main technologies, shown under the card title (R-011d). Based on the write-up's tech line.
+  tech: string[];
   // Card summary on the home page (R-011): the problem, what I did, the headline result.
   problem: string;
   whatIDid: string;
@@ -24,6 +26,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'spec-driven-development',
     tag: 'Microsoft',
     title: 'Spec-Driven Development: An Agentic Workflow That Keeps Engineers in the Loop',
+    tech: ['Claude Code', 'GitHub Copilot CLI', 'React', 'TypeScript', 'GitHub Actions'],
     problem:
       'AI coding agents forget what they built between sessions, and their large changes are hard for engineers to understand and review.',
     whatIDid:
@@ -36,6 +39,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'sovereign-cloud-data-platform',
     tag: 'Microsoft',
     title: 'Taking a 2-Billion-Row Data Platform to Sovereign Clouds',
+    tech: ['C#', 'Infrastructure as Code (IaC)', 'Azure Synapse', 'ADLS', 'Spark', 'Azure Data Explorer (Kusto)', 'Azure DevOps CI/CD'],
     problem:
       'A data platform processing about 2 billion rows a day had to expand to new sovereign clouds, including China and air-gapped clouds, each with its own endpoints, approval processes and access rules.',
     whatIDid:
@@ -47,6 +51,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'decoupling-diagnostics-tool',
     tag: 'Microsoft',
     title: "Decoupling a Call-Diagnostics Tool from a Partner Team's Service",
+    tech: ['C#', 'React', 'Microsoft Entra ID', 'Cosmos DB', 'Azure Data Explorer (Kusto)'],
     problem:
       "Engineers diagnosing Microsoft Teams call issues relied on a partner team's tool and server to reach our own diagnostics data, and every change on their side could break ours.",
     whatIDid:

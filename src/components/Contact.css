@@ -1,0 +1,49 @@
+.contact {
+  padding: 3.5rem 0 5rem;
+  border-top: 1px solid var(--border);
+}
+
+.contact__line {
+  max-width: 36rem;
+  margin: -0.5rem 0 1.5rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.contact__links {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.contact__links div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  align-items: baseline;
+}
+
+.contact__links dt {
+  width: 5.5rem;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contact__links dd {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.contact__links a {
+  color: var(--text);
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.contact__links a:hover {
+  color: var(--accent);
+}
