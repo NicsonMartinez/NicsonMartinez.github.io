@@ -66,7 +66,7 @@ App                         ← calls useTheme(); sets up the router
 │   └── ThemeToggle         ← the light/dark button (R-031)
 └── <main>
     ├── HomePage            ← at /
-    │   ├── Intro           ← title, name, summary, and Resume, LinkedIn and GitHub buttons (R-010)
+    │   ├── Intro           ← photo, title, name, summary, and Resume, LinkedIn and GitHub buttons (R-010, R-010a)
     │   ├── CaseStudies     ← Featured work: the note, then a card per case study, newest first (R-011, R-011a, R-011b, D-019)
     │   └── Contact         ← Get in touch: a line, then the email and LinkedIn addresses as text links (R-015)
     ├── CaseStudyPage       ← at /case-studies/<slug>: back link, "Featured work" label, title, then the write-up (R-016)
@@ -82,7 +82,7 @@ App                         ← calls useTheme(); sets up the router
 | `App` | R-031 | Owns the theme via `useTheme` and passes it to `Header`. Defines the routes. |
 | `Header` | R-031 | Receives `theme` and `onToggleTheme` as props. Navigation links go here as sections are added. |
 | `ThemeToggle` | R-031 | Stateless: shows a moon in light mode and a sun in dark mode, and calls `onToggle` when clicked. |
-| `Intro` | R-010 | Reads its text from `content/profile.ts`. The Resume button links to `/resume`. |
+| `Intro` | R-010, R-010a | Reads its text from `content/profile.ts`. The Resume button links to `/resume`. The photo is `public/images/nicson-martinez.jpg`, a 480×480 square shown as a circle: beside the text on wide screens, above it under 760px. The name stays on one line. |
 | `Contact` | R-015 | Reads the line and links from `content/profile.ts`. The email address is written out and links to `mailto:`, so visitors can copy it or click it. |
 | `ResumePage` | R-018, R-019 | Reads everything from `content/resume.ts`. The download link points to `<base>/Nicson_Martinez_Resume.pdf` in `public/`. |
 
