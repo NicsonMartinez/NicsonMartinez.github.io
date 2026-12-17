@@ -13,6 +13,17 @@ type Props = {
   theme: Theme;
 };
 
+// Each diagram in the write-ups is followed by a one-line caption ("> *Data flow: …*").
+// Screen readers use that caption as the diagram's name (R-021).
+function diagramCaptions(markdown: string) {
+  const captions = new Map<string, string>();
+  const pattern = /```mermaid\n([\s\S]*?)\n```\s*\n>\s*(.+)/g;
+  for (const match of markdown.replace(/\r\n/g, '\n').matchAll(pattern)) {
+    captions.set(match[1], match[2].replace(/\*/g, '').trim());
+  }
+  return captions;
+}
+
 // A full case study page (R-016): the write-up from Markdown, with its
 // Mermaid diagrams drawn in the site's colors.
 export default function CaseStudyPage({ theme }: Props) {
@@ -24,6 +35,7 @@ export default function CaseStudyPage({ theme }: Props) {
   }, [study]);
 
   if (!study) return <HomePage />;
+  const captions = diagramCaptions(study.markdown);
 
   return (
     <article className="case-study container" aria-labelledby="case-study-title">
@@ -41,7 +53,8 @@ export default function CaseStudyPage({ theme }: Props) {
             // ```mermaid code blocks become diagrams; any other code renders as code.
             code({ className, children }) {
               const text = String(children).replace(/\n$/, '');
-              if (className === 'language-mermaid') return <MermaidDiagram code={text} theme={theme} />;
+              if (className === 'language-mermaid')
+                return <MermaidDiagram code={text} theme={theme} label={captions.get(text.replace(/\r/g, ''))} />;
               return <code className={className}>{children}</code>;
             },
             pre({ children }) {

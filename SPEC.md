@@ -54,8 +54,8 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
 - [x] **R-031** Supports light and dark mode. It follows the visitor's system setting by default, and a button lets them switch.
 
 ### Quality
-- [ ] **R-020** Works well on phones, tablets and desktops.
-- [ ] **R-021** Accessible: meaningful image descriptions, readable contrast, usable with a keyboard.
+- [x] **R-020** Works well on phones, tablets and desktops.
+- [x] **R-021** Accessible: meaningful image descriptions, readable contrast, usable with a keyboard.
 
 ---
 
