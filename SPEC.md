@@ -28,6 +28,7 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
 
 ### Content
 - [x] **R-010** **Intro:** name, "Software Engineer", links to LinkedIn, GitHub and the resume, and this summary: "Software engineer with 7+ years of experience, 6+ of them at Microsoft building production software, cloud infrastructure and data platforms for Microsoft Teams. Lately, I design spec-driven agentic workflows that make AI coding agents reliable teammates."
+- [x] **R-010a** **Intro photo:** a small headshot of Nicson in the intro, cropped to head and shoulders, with the alt text "Nicson Martinez". It isn't on the resume PDF.
 - [x] **R-011** **Case studies:** the three case studies below, newest first, each with a short summary (problem, what I did, headline result) linking to its own page on the site (R-016).
   - *Spec-Driven Development: An Agentic Workflow That Keeps Engineers in the Loop* (headline: engineers review a short, readable spec instead of every line of code, and context carries over between AI sessions)
   - *Taking a 2-Billion-Row Data Platform to Sovereign Clouds* (headline: new cloud setup went from about 1–1.5 months to about a week)
