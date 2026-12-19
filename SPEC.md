@@ -12,7 +12,7 @@ This is the source of truth for **what** this site does. The architecture docs i
 
 ## Goal
 
-A personal portfolio for Nicson Martinez, a software engineer with 6+ years at Microsoft building production software, cloud infrastructure and data platforms for Microsoft Teams. It targets **Senior Software Engineer** and **Forward Deployed Engineer** roles, so it should lead with real-world impact (case studies), not a list of technologies.
+A personal portfolio for Nicson Martinez, an experienced software engineer with 7+ years of experience, 6+ of them at Microsoft building production software, cloud infrastructure and data platforms for Microsoft Teams. It should show that experience through real-world impact (case studies), not a list of technologies.
 
 **Audience:** recruiters and hiring managers (skim in under a minute), and engineers on interview loops (read a case study in depth).
 
@@ -47,8 +47,8 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
   - https://gist.github.com/NicsonMartinez/b8c2c07d736ed92ef718901fb91f02c8
 - [x] **R-016a** The spec-driven case study makes it clear that the site the visitor is reading was built with the workflow: a bold line in the summary saying so, a section called "How I built this site", direct links to `SPEC.md`, `CLAUDE.md`, `docs/architecture/` and the resume page's pull request, and a result saying how many reviewed pull requests built the site.
 - [x] **R-017** Once the case study pages are live, each gist starts with a line pointing readers to the page on the site: "> **Read it on my site:** this case study is also at [nicsonmartinez.github.io/case-studies/<slug>](<page address>), where the latest version lives." The site's copy of each write-up leaves this line out.
-- [x] **R-018** **Resume page:** the full resume as a page on the site. The content comes from the resume gist (https://gist.github.com/NicsonMartinez/a76dc6f4da6b8e482bfa1ad5abed717b), which matches `Nicson_Martinez_Resume_12_17_26.pdf`, except the summary leaves out the sentence "Targeting Senior Software Engineer and Forward Deployed Engineer roles." The Prosper IT Consulting role has no links to the early project write-ups (D-023). The intro's resume link (R-010) goes here.
-- [x] **R-019** **Resume download:** the resume page offers `Nicson_Martinez_Resume_12_17_26.pdf` as a download, published under the name `Nicson_Martinez_Resume.pdf`.
+- [x] **R-018** **Resume page:** the full resume as a page on the site. The content comes from the resume gist (https://gist.github.com/NicsonMartinez/a76dc6f4da6b8e482bfa1ad5abed717b), which matches `Nicson_Martinez_Resume_12_19_26.pdf`. The Prosper IT Consulting role has no links to the early project write-ups (D-023). The intro's resume link (R-010) goes here.
+- [x] **R-019** **Resume download:** the resume page offers `Nicson_Martinez_Resume_12_19_26.pdf` as a download, published under the name `Nicson_Martinez_Resume.pdf`.
 - [x] **R-022** **Footer:** every page ends with the line "This site was built with a spec-driven agentic workflow and Claude Code." and a link to the spec-driven case study. On that case study's own page, the link goes to the site's repo instead.
 
 ### Design
@@ -101,8 +101,6 @@ A personal portfolio for Nicson Martinez, a software engineer with 6+ years at M
   The resume page already has the full skills list and job history, one click from the intro. Repeating them on the home page adds length without new information. Instead, each card shows the technologies used in that work, which keeps the keywords visible and shows them in context.
 - **D-020 · A diagram on each card** (R-011b)
   Why: a picture of the system shows the shape of the work at a glance and makes the section more inviting than text alone.
-- **D-017 · The resume page leaves out the "Targeting…" sentence** (R-018)
-  Why: naming the roles you're targeting suits a resume sent to a specific employer, but reads differently on a public page. The PDF keeps it.
 - **D-023 · No earlier work on the site** (R-014, R-018)
   Why: the three case studies are recent and strong, and projects from a 2019 internship next to them would lower the overall impression. The role stays on the resume, but without links to the Management Portal and TravelScrape write-ups, so they don't draw attention. The gists stay public.
 - **D-018 · The resume PDF is published without a date in its name** (R-019)

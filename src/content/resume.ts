@@ -1,7 +1,7 @@
 // Resume content (R-018). Source: the resume gist
 // https://gist.github.com/NicsonMartinez/a76dc6f4da6b8e482bfa1ad5abed717b,
-// which matches Nicson_Martinez_Resume_12_17_26.pdf. The summary leaves out the
-// "Targeting…" sentence (D-017), and the Prosper IT role has no project links (D-023). Keep this in sync with the gist and the PDF.
+// which matches Nicson_Martinez_Resume_12_19_26.pdf. The Prosper IT role has no
+// project links (D-023). Keep this in sync with the gist and the PDF.
 
 export type Role = {
   title: string;
