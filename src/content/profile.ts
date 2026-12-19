@@ -1,5 +1,5 @@
 // Site content that more than one component uses. Facts come from the resume
-// (Nicson_Martinez_Resume_12_17_26.pdf); don't add facts that aren't there.
+// (Nicson_Martinez_Resume_12_19_26.pdf); don't add facts that aren't there.
 // The intro summary is written for the site and set word for word in SPEC.md (R-010).
 
 export const profile = {

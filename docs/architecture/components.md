@@ -93,7 +93,7 @@ App                         ← calls useTheme(); sets up the router
 
 Text that appears on the site lives in `src/content/`, not inside components, so it can be updated without touching layout code. Content comes from the resume or the case study gists only; don't add facts that aren't in them.
 
-- `resume.ts` mirrors the resume gist, minus the "Targeting…" sentence (D-017). When the resume changes, update the gist, `resume.ts` and `public/Nicson_Martinez_Resume.pdf` together. Keep the PDF's published name without a date (D-018).
+- `resume.ts` mirrors the resume gist. When the resume changes, update the gist, `resume.ts` and `public/Nicson_Martinez_Resume.pdf` together. Keep the PDF's published name without a date (D-018).
 
 ### Case studies
 
