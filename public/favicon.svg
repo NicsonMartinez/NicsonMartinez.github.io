@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .bg { fill: #14233c; }
+    .fg { fill: #f5eee1; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #d9a877; }
+      .fg { fill: #0f1a2c; }
+    }
+  </style>
+  <circle class="bg" cx="32" cy="32" r="32"/>
+  <text class="fg" x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif" font-weight="700" font-size="32" letter-spacing="-1.5">NM</text>
+</svg>
