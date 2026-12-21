@@ -73,3 +73,10 @@ Diagrams are drawn by Mermaid using the `base` theme, with colors set in `src/di
 - Every interactive element shows a 3px outline in the accent color when focused with a keyboard (`:focus-visible`).
 - A "Skip to content" link appears when tabbing into the page and jumps past the header to `<main>`.
 - The theme toggle has a text label ("Switch to dark mode") for screen readers; its icons are hidden from them.
+
+## Tab icon (R-032)
+
+- `public/favicon.svg`: "NM" in a circle, in the heading font. The circle echoes the round intro photo. It follows the browser's own light or dark setting (not the site's toggle): navy with beige letters on light, tan with navy letters on dark, since navy would disappear on a dark tab bar.
+- The letters are SVG text, so they use the visitor's installed fonts: Palatino or Iowan Old Style on Windows and Apple devices, another serif elsewhere.
+- `public/favicon-32.png`: the light version as a PNG, for browsers without SVG icons.
+- `public/apple-touch-icon.png`: 180×180 full navy square for phone home screens; the phone rounds the corners itself. Both PNGs were rendered from the SVG; regenerate them if it changes.

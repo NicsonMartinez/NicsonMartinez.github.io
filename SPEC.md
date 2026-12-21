@@ -54,6 +54,7 @@ A personal portfolio for Nicson Martinez, an experienced software engineer with 
 ### Design
 - [x] **R-030** A fresh design (nothing carried over from the 2019 site) built on a navy blue, brown and beige palette.
 - [x] **R-031** Supports light and dark mode. It follows the visitor's system setting by default, and a button lets them switch.
+- [x] **R-032** **Tab icon:** the site has a favicon with the initials "NM" in the site's colors and heading font, also used for bookmarks and phone home screens.
 
 ### Quality
 - [x] **R-020** Works well on phones, tablets and desktops.

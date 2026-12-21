@@ -33,7 +33,7 @@ src/
     theme.css               ← color and font tokens for both themes
     global.css              ← base styles, focus styles, layout container
     buttons.css             ← shared pill buttons
-public/                     ← copied into the build unchanged (gist images, resume PDF)
+public/                     ← copied into the build unchanged (gist images, resume PDF, tab icons)
 ```
 
 ## Pages and routing
